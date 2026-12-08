@@ -335,7 +335,8 @@
     .skills-groups {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 var(--space-md);
+      gap: var(--space-sm);
+      align-items: start;
     }
     .about-text p:not(.section-label) {
       color: var(--color-text-muted);
@@ -351,27 +352,154 @@
       margin-bottom: var(--space-md);
     }
     .skills-group {
-      border-top: 1px solid var(--color-border);
-      padding: 12px 0;
+      --skill-accent: var(--color-accent-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg-card);
+      transition: border-color var(--transition);
     }
-    .skills-group:last-child { padding-bottom: 0; }
+    .skills-group--flow { --skill-accent: var(--color-accent); }
+    .skills-group:is(:hover, :focus-within, [open]) { border-color: var(--skill-accent); }
+    .skills-summary {
+      display: block;
+      position: relative;
+      padding: var(--space-sm);
+      border-radius: inherit;
+      cursor: pointer;
+      list-style: none;
+    }
+    .skills-summary::-webkit-details-marker { display: none; }
     .skills-group-title {
+      display: block;
       color: var(--color-text);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin: 10px 28px 4px 0;
     }
-    .skills-list { list-style: none; }
-    .skill-item {
-      display: inline;
-      color: var(--color-text);
+    .skills-list {
+      display: block;
+      color: var(--color-text-muted);
       font-size: 14px;
       line-height: 1.5;
     }
-    .skill-item + .skill-item::before {
-      content: "\00a0·\00a0";
-      content: "\00a0·\00a0" / "";
+    .skills-toggle {
+      position: absolute;
+      top: 17px;
+      right: 16px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      color: var(--color-text);
+    }
+    .skills-toggle::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform var(--transition);
+    }
+    .skills-group[open] .skills-toggle::after { transform: translateY(2px) rotate(225deg); }
+    .skills-example {
+      margin-inline: var(--space-sm);
+      padding-block: 12px var(--space-sm);
+      border-top: 1px solid var(--color-border);
       color: var(--color-text-muted);
+      font-size: 14px;
+    }
+    .skills-example a {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      padding-block: 5px;
+      color: var(--skill-accent);
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+    .skills-preview {
+      width: 112px;
+      height: 48px;
+      display: grid;
+      position: relative;
+      align-items: center;
+      color: var(--skill-accent);
+    }
+    .skills-preview span {
+      transition: transform var(--transition), opacity var(--transition), border-color var(--transition);
+    }
+    .skills-preview--research {
+      align-content: center;
+      gap: 5px;
+      padding-left: 8px;
+    }
+    .skills-preview--research span {
+      width: 72px;
+      height: 4px;
+      border-radius: 4px;
+      background: currentColor;
+      opacity: .28;
+    }
+    .skills-preview--research span:nth-child(2) { width: 53px; }
+    .skills-preview--research span:nth-child(3) { width: 64px; }
+    .skills-preview--research::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 35px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: .65;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .skills-group:is(:hover, :focus-within, [open]) .skills-preview--research::after {
+      transform: translateX(-15px);
+      opacity: 1;
+    }
+    .skills-group:is(:hover, :focus-within, [open]) .skills-preview--research span:nth-child(2) { opacity: 1; }
+    .skills-preview--flow {
+      grid-template-columns: repeat(3, 20px);
+      justify-content: space-between;
+      padding-inline: 4px;
+    }
+    .skills-preview--flow::before {
+      content: "";
+      position: absolute;
+      inset: 50% 9px auto;
+      height: 1px;
+      background: currentColor;
+      opacity: .55;
+    }
+    .skills-preview--flow span, .skills-preview--systems span {
+      position: relative;
+      border: 1px solid currentColor;
+      background: var(--color-bg-card);
+      border-radius: 5px;
+    }
+    .skills-preview--flow span { height: 20px; }
+    .skills-preview--flow span:nth-child(2) { border-style: dashed; }
+    .skills-group:is(:hover, :focus-within, [open]) .skills-preview--flow span:nth-child(2) {
+      transform: translateY(-14px);
+      opacity: .25;
+    }
+    .skills-preview--systems {
+      grid-template-columns: repeat(3, 24px);
+      grid-auto-rows: 14px;
+      align-content: center;
+      gap: 4px;
+    }
+    .skills-preview--systems span { height: 100%; opacity: .45; }
+    .skills-preview--systems span:first-child { grid-row: span 2; opacity: 1; }
+    .skills-group:is(:hover, :focus-within, [open]) .skills-preview--systems span {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+    .skills-group:is(:hover, :focus-within, [open]) .skills-preview--systems span:first-child {
+      transform: translateX(0);
     }
 
     /* ===== CASOS ===== */
@@ -973,27 +1101,42 @@
         <div class="about-skills">
           <h3 id="skills-label" class="section-label skills-title" data-i18n="skills-label">Habilidades</h3>
           <div class="skills-groups anim">
-            <div class="skills-group">
-              <h4 class="skills-group-title" data-i18n="skills-group-research">Investigación y validación</h4>
-              <ul class="skills-list" role="list">
-                <li class="skill-item" data-i18n="skill-research">Investigación de usuarios</li>
-                <li class="skill-item" data-i18n="skill-prototyping">Prototipado y pruebas de usabilidad</li>
-              </ul>
-            </div>
-            <div class="skills-group">
-              <h4 class="skills-group-title" data-i18n="skills-group-experience">Diseño de experiencia</h4>
-              <ul class="skills-list" role="list">
-                <li class="skill-item" data-i18n="skill-architecture">Arquitectura de información</li>
-                <li class="skill-item" data-i18n="skill-interaction">Diseño de interacción</li>
-              </ul>
-            </div>
-            <div class="skills-group">
-              <h4 class="skills-group-title" data-i18n="skills-group-systems">Sistemas y detalle</h4>
-              <ul class="skills-list" role="list">
-                <li class="skill-item" data-i18n="skill-systems">Design Systems y Design Ops</li>
-                <li class="skill-item" data-i18n="skill-craft">Craft</li>
-              </ul>
-            </div>
+            <details class="skills-group">
+              <summary class="skills-summary">
+                <span class="skills-preview skills-preview--research" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="skills-toggle" aria-hidden="true"></span>
+                <span class="skills-group-title" data-i18n="skills-group-research">Investigación y validación</span>
+                <span class="skills-list"><span data-i18n="skill-research">Investigación de usuarios</span> · <span data-i18n="skill-prototyping">Prototipado y pruebas de usabilidad</span></span>
+              </summary>
+              <div class="skills-example">
+                <p data-i18n="skills-example-research">En campo vi que el asesor guiaba la apertura de la cuenta. Diseñamos el flujo para que el asesor y el empleado pudieran turnarse el celular.</p>
+                <a href="accenture.html#reto-title"><span data-i18n="skills-link-research">Ver el caso de Accenture</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </details>
+            <details class="skills-group skills-group--flow">
+              <summary class="skills-summary">
+                <span class="skills-preview skills-preview--flow" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="skills-toggle" aria-hidden="true"></span>
+                <span class="skills-group-title" data-i18n="skills-group-experience">Diseño de experiencia</span>
+                <span class="skills-list"><span data-i18n="skill-architecture">Arquitectura de información</span> · <span data-i18n="skill-interaction">Diseño de interacción</span></span>
+              </summary>
+              <div class="skills-example">
+                <p data-i18n="skills-example-flow">En Mozzo propuse abrir el catálogo desde Inicio para que el personal pudiera empezar una orden sin pasar primero por otro módulo.</p>
+                <a href="mozzo.html#decisions"><span data-i18n="skills-link-flow">Ver el caso de Mozzo</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </details>
+            <details class="skills-group">
+              <summary class="skills-summary">
+                <span class="skills-preview skills-preview--systems" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="skills-toggle" aria-hidden="true"></span>
+                <span class="skills-group-title" data-i18n="skills-group-systems">Sistemas y detalle</span>
+                <span class="skills-list"><span data-i18n="skill-systems">Design Systems y Design Ops</span> · <span data-i18n="skill-craft">Craft</span></span>
+              </summary>
+              <div class="skills-example">
+                <p data-i18n="skills-example-systems">En albo creamos componentes reutilizables y documenté cuándo usar cada uno y qué estados contemplaba.</p>
+                <a href="ui-kit.html#decisiones-title"><span data-i18n="skills-link-systems">Ver el caso de UI Kit</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -1148,6 +1291,12 @@
         'about-p2-html': "<strong>Con IA, el objetivo va primero.</strong> La uso para explorar y prototipar más rápido. Verifico los hallazgos con sus fuentes y compruebo que la propuesta resuelva el problema original.",
         'about-p3-html': "<strong>Mi equipo es mi superpoder.</strong> Sumo distintas miradas desde el inicio y documento los acuerdos en el handoff para que la experiencia se implemente como la pensamos.",
         'skills-label': 'Habilidades',
+        'skills-example-research': "En campo vi que el asesor guiaba la apertura de la cuenta. Diseñamos el flujo para que el asesor y el empleado pudieran turnarse el celular.",
+        'skills-link-research': "Ver el caso de Accenture",
+        'skills-example-flow': "En Mozzo propuse abrir el catálogo desde Inicio para que el personal pudiera empezar una orden sin pasar primero por otro módulo.",
+        'skills-link-flow': "Ver el caso de Mozzo",
+        'skills-example-systems': "En albo creamos componentes reutilizables y documenté cuándo usar cada uno y qué estados contemplaba.",
+        'skills-link-systems': "Ver el caso de UI Kit",
         'skills-group-research': "Investigación y validación",
         'skills-group-experience': "Diseño de experiencia",
         'skills-group-systems': "Sistemas y detalle",
@@ -1229,6 +1378,12 @@
         'about-p2-html': "<strong>With AI, the goal comes first.</strong> I use it to explore and prototype faster. I verify findings against their sources and check that the proposal solves the original problem.",
         'about-p3-html': "<strong>My team is my superpower.</strong> I bring different perspectives in early and document what we agreed on in the handoff so the experience can be built as intended.",
         'skills-label': 'Skills',
+        'skills-example-research': "In the field, I saw that bank advisors led account openings. We designed the flow so the advisor and employee could take turns using the phone.",
+        'skills-link-research': "See the Accenture case study",
+        'skills-example-flow': "For Mozzo, I proposed opening the catalog from Home so staff could start an order immediately.",
+        'skills-link-flow': "See the Mozzo case study",
+        'skills-example-systems': "At albo, we created reusable components, and I documented when to use each one and which states it supported.",
+        'skills-link-systems': "See the UI Kit case study",
         'skills-group-research': "Research and validation",
         'skills-group-experience': "Experience design",
         'skills-group-systems': "Systems and craft",
