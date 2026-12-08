@@ -318,9 +318,24 @@
     }
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+    }
+    .about-portrait {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      justify-self: center;
+      border-radius: var(--radius);
+    }
+    .about-skills {
+      margin-top: var(--space-lg);
+    }
+    .skills-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 var(--space-md);
     }
     .about-text p:not(.section-label) {
       color: var(--color-text-muted);
@@ -747,7 +762,7 @@
       .hero-visual { justify-content: flex-start; }
       .hero-card { padding: var(--space-sm); }
       .hero-stat { padding-inline: var(--space-xs); }
-      .about-grid { grid-template-columns: 1fr; }
+      .about-grid, .skills-groups { grid-template-columns: minmax(0, 1fr); }
       .casos-grid { grid-template-columns: 1fr; }
       .contacto-inner { grid-template-columns: 1fr; }
       .casos-header { flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
@@ -956,30 +971,32 @@
             <p data-i18n-html="about-p2"><strong>Con IA, el objetivo va primero.</strong> La uso para explorar y prototipar más rápido. Verifico los hallazgos con sus fuentes y compruebo que la propuesta resuelva el problema original.</p>
             <p data-i18n-html="about-p3"><strong>Mi equipo es mi superpoder.</strong> Sumo distintas miradas desde el inicio y documento los acuerdos en el handoff para que la experiencia se implemente como la pensamos.</p>
           </div>
-          <div>
-            <h3 id="skills-label" class="section-label skills-title" data-i18n="skills-label">Habilidades</h3>
-            <div class="skills-groups anim">
-              <div class="skills-group">
-                <h4 class="skills-group-title" data-i18n="skills-group-research">Investigación y validación</h4>
-                <ul class="skills-list" role="list">
-                  <li class="skill-item" data-i18n="skill-research">Investigación de usuarios</li>
-                  <li class="skill-item" data-i18n="skill-prototyping">Prototipado y pruebas de usabilidad</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <h4 class="skills-group-title" data-i18n="skills-group-experience">Diseño de experiencia</h4>
-                <ul class="skills-list" role="list">
-                  <li class="skill-item" data-i18n="skill-architecture">Arquitectura de información</li>
-                  <li class="skill-item" data-i18n="skill-interaction">Diseño de interacción</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <h4 class="skills-group-title" data-i18n="skills-group-systems">Sistemas y detalle</h4>
-                <ul class="skills-list" role="list">
-                  <li class="skill-item" data-i18n="skill-systems">Design Systems y Design Ops</li>
-                  <li class="skill-item" data-i18n="skill-craft">Craft</li>
-                </ul>
-              </div>
+          <img class="about-portrait anim" src="assets/adrivette-bellas-artes.jpg" width="1080" height="1080"
+               loading="lazy" decoding="async" alt="Retrato de Adrivette en doble exposición con el Palacio de Bellas Artes" data-i18n-alt="about-portrait-alt" />
+        </div>
+        <div class="about-skills">
+          <h3 id="skills-label" class="section-label skills-title" data-i18n="skills-label">Habilidades</h3>
+          <div class="skills-groups anim">
+            <div class="skills-group">
+              <h4 class="skills-group-title" data-i18n="skills-group-research">Investigación y validación</h4>
+              <ul class="skills-list" role="list">
+                <li class="skill-item" data-i18n="skill-research">Investigación de usuarios</li>
+                <li class="skill-item" data-i18n="skill-prototyping">Prototipado y pruebas de usabilidad</li>
+              </ul>
+            </div>
+            <div class="skills-group">
+              <h4 class="skills-group-title" data-i18n="skills-group-experience">Diseño de experiencia</h4>
+              <ul class="skills-list" role="list">
+                <li class="skill-item" data-i18n="skill-architecture">Arquitectura de información</li>
+                <li class="skill-item" data-i18n="skill-interaction">Diseño de interacción</li>
+              </ul>
+            </div>
+            <div class="skills-group">
+              <h4 class="skills-group-title" data-i18n="skills-group-systems">Sistemas y detalle</h4>
+              <ul class="skills-list" role="list">
+                <li class="skill-item" data-i18n="skill-systems">Design Systems y Design Ops</li>
+                <li class="skill-item" data-i18n="skill-craft">Craft</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1132,6 +1149,7 @@
         'stat-countries': "Países · LATAM y EE. UU.",
         'hero-approach': "Investigo cómo se usa cada producto para adaptar mi enfoque a su contexto.",
         'about-label': 'Sobre mí',
+        'about-portrait-alt': 'Retrato de Adrivette en doble exposición con el Palacio de Bellas Artes',
         'about-title': "Energética, curiosa y centrada en el usuario",
         'about-p1-html': "<strong>De UI a UX.</strong> Empecé diseñando interfaces. Entender cómo se usaban me llevó a conectar las necesidades de las personas con los objetivos del producto y a diseñar de principio a fin.",
         'about-p2-html': "<strong>Con IA, el objetivo va primero.</strong> La uso para explorar y prototipar más rápido. Verifico los hallazgos con sus fuentes y compruebo que la propuesta resuelva el problema original.",
@@ -1215,6 +1233,7 @@
         'stat-countries': "Countries · LATAM and the US",
         'hero-approach': "I research how people use each product and adapt my approach to their context.",
         'about-label': 'About me',
+        'about-portrait-alt': 'Double-exposure portrait of Adrivette with the Palacio de Bellas Artes',
         'about-title': "Energetic, curious, and focused on people",
         'about-p1-html': "<strong>From UI to UX.</strong> I started out designing interfaces. Understanding how people used them led me to connect user needs with product goals and design from start to finish.",
         'about-p2-html': "<strong>With AI, the goal comes first.</strong> I use it to explore and prototype faster. I verify findings against their sources and check that the proposal solves the original problem.",
@@ -1317,6 +1336,10 @@
       });
 
       // Atributos accesibles
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const alt = t[el.dataset.i18nAlt];
+        if (alt !== undefined) el.alt = alt;
+      });
       document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
         const key = el.getAttribute('data-i18n-aria-label');
         if (t[key]) el.setAttribute('aria-label', t[key]);
