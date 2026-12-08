@@ -84,16 +84,25 @@
   .case-hero-meta { flex-direction: column; align-items: flex-start; }
   .case-hero-meta .caso-nda-badge { order: -1; margin-inline-start: 0; }
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .content-col {
     padding-inline: var(--space-sm);
   }
-  .user-table th,
-  .user-table td {
-    padding-inline: var(--space-xs);
-    overflow-wrap: anywhere;
+
+  :is(.user-table, .evidence-table) {
+    table-layout: fixed;
+    line-height: 1.6;
   }
-  .user-table td:first-child {
+
+  .content-col :is(.user-table, .evidence-table) thead th {
+    width: 50%;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+
+  .content-col table:is(.user-table, .evidence-table) :is(th, td) {
+    padding-inline: var(--space-xs);
     white-space: normal;
+    overflow-wrap: break-word;
   }
 }
