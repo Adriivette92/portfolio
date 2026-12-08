@@ -470,7 +470,7 @@
           <span class="caso-nda-badge" data-i18n="nda-badge">Proceso y aprendizajes</span>
         </div>
         <h1 data-i18n="hero-title">Inbound &amp; Sorting</h1>
-        <p class="case-summary" data-i18n-html="hero-summary">Cuando un paquete avanza por la cinta, el operador <strong>tiene segundos para decidir</strong> dónde colocarlo o si necesita revisión. Rediseñé las señales de la herramienta para que pudiera identificar el siguiente paso de un vistazo.</p>
+        <p class="case-summary" data-i18n-html="hero-summary">Durante la clasificación, el equipo <strong>tiene segundos para decidir</strong> qué hacer con cada paquete. Rediseñé las señales que indican cuáles requieren revisión y dónde colocar los que siguen el flujo habitual.</p>
         <p class="nda-disclaimer" role="note" data-i18n="nda-disclaimer">Esta versión del caso se centra en el proceso de diseño, las decisiones y los aprendizajes. Las propuestas finales se reservan por confidencialidad.</p>
         <div class="meta-chips" role="list">
           <span class="meta-chip" role="listitem" data-i18n="tag-sorting">Clasificación de paquetes</span>
@@ -532,7 +532,7 @@
           El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología. La handheld es su herramienta de trabajo principal y la usa todo el día.
         </p>
         <p class="body-text" data-i18n="s2-flow">
-          Los paquetes avanzan por una cinta y pasan por varias manos. Una persona los escanea, otra retira los que corresponden a su zona y una tercera los coloca en la posición asignada. Los paquetes con anomalía se revisan al final de la cinta para definir cómo procesarlos.
+          El primer escaneo genera la etiqueta. En el flujo habitual, un operador se guía por ella para retirar el paquete de la cinta y dejarlo en un carrito. Después, otro operador lo vuelve a escanear para ver en qué posición debe colocarlo. Los paquetes con anomalía siguen hasta el final de la cinta, donde el equipo consulta la etiqueta para decidir cómo procesarlos.
         </p>
 
         <table class="user-table user-table--short-labels" aria-label="Contexto del usuario principal" data-i18n-aria-label="user-table-label">
@@ -587,12 +587,12 @@
           <div class="process-step">
             <div class="step-number" aria-hidden="true">03</div>
             <div class="step-title" data-i18n="step3-title">Diseño de soluciones</div>
-            <p class="step-desc" data-i18n="step3-desc">Con el problema bien definido, se diseñaron tres intervenciones concretas: una etiqueta para paquetes con anomalía, pictogramas animados para indicar posicionamiento y una reestructuración completa de la pantalla.</p>
+            <p class="step-desc" data-i18n="step3-desc">Diseñamos una etiqueta para paquetes con anomalía y una pantalla que combinaba los componentes del Design System con un pictograma para indicar dónde colocar cada paquete.</p>
           </div>
           <div class="process-step">
             <div class="step-number" aria-hidden="true">04</div>
             <div class="step-title" data-i18n="step4-title">Validación e implementación</div>
-            <p class="step-desc" data-i18n="step4-desc">Las soluciones se validaron con reps reales antes de implementarse. El feedback del campo determinó ajustes en el tamaño, la velocidad de las animaciones y la jerarquía visual de la pantalla restructurada.</p>
+            <p class="step-desc" data-i18n="step4-desc">En el centro de servicio, los operadores probaron las etiquetas y la pantalla con el pictograma antes de la implementación.</p>
           </div>
         </div>
       </div>
@@ -615,13 +615,13 @@
           </div>
           <div class="decision-card">
             <div class="decision-number" data-i18n="d2-label">Decisión 02</div>
-            <div class="decision-title" data-i18n="d2-title">Pictogramas animados de posicionamiento</div>
-            <p class="decision-desc" data-i18n-html="d2-desc">El código indicaba la posición, pero era difícil interpretarlo al ritmo de la cinta. Lo complementamos con un <strong>pictograma animado</strong> del contenedor que resalta la ubicación asignada al escanear el paquete.</p>
+            <div class="decision-title" data-i18n="d2-title">Pictograma para ubicar el paquete</div>
+            <p class="decision-desc" data-i18n-html="d2-desc">Al escanear un paquete del carrito, el operador veía un código de posición. Tenía un poco más de tiempo que en la cinta, pero el volumen de paquetes exigía ubicar cada uno rápido. Añadimos un <strong>pictograma del contenedor</strong> que parpadea en la posición asignada.</p>
           </div>
           <div class="decision-card">
             <div class="decision-number" data-i18n="d3-label">Decisión 03</div>
-            <div class="decision-title" data-i18n="d3-title">Restructuración de la pantalla</div>
-            <p class="decision-desc" data-i18n-html="d3-desc">La pantalla original estaba saturada de información que el rep no necesitaba en el momento de clasificar. <strong>Redujimos a lo esencial</strong>: el tipo de paquete, la acción a tomar y la confirmación. Todo lo demás fue reubicado o eliminado. Menos información visible significa menos tiempo de procesamiento y menos errores.</p>
+            <div class="decision-title" data-i18n="d3-title">Design System en la pantalla</div>
+            <p class="decision-desc" data-i18n-html="d3-desc">En la pantalla que el operador consulta al colocar el paquete, mostramos el pictograma junto al código de posición. Para el resto de la información usamos <strong>componentes del Design System</strong>.</p>
           </div>
         </div>
 
@@ -638,7 +638,7 @@
         <p class="section-label" aria-hidden="true">05</p>
         <h2 id="resultados-title" class="section-title" data-i18n="s5-title">Resultados y aprendizajes</h2>
         <p class="body-text" data-i18n="s5-p1">
-          Por acuerdo de confidencialidad no puedo compartir métricas específicas del producto. Lo que sí puedo compartir es lo que aprendí y cómo cambió mi forma de diseñar.
+          Ajustamos la tipografía de las etiquetas al formato estándar de impresión. En la pantalla de colocación, el cambio principal fue mostrar la posición asignada en el pictograma después del segundo escaneo.
         </p>
 
         <div class="learnings-list" role="list" aria-label="Aprendizajes clave" data-i18n-aria-label="learnings-label">
@@ -664,7 +664,7 @@
                 <path d="M2 7l3.5 3.5L12 3" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <p class="learning-text" data-i18n-html="learn3"><strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo. Reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.</p>
+            <p class="learning-text" data-i18n-html="learn3"><strong>El formato y el ritmo de trabajo guían el diseño.</strong> El espacio de la etiqueta y el movimiento de la cinta marcaron qué información debía leerse de un vistazo.</p>
           </div>
           <div class="learning-item" role="listitem">
             <div class="learning-icon" aria-hidden="true">
@@ -724,7 +724,7 @@
         'nav-contact': 'Hablemos',
         'nda-badge': "Proceso y aprendizajes",
         'hero-title': "Inbound & Sorting",
-        'hero-summary': "Cuando un paquete avanza por la cinta, el operador <strong>tiene segundos para decidir</strong> dónde colocarlo o si necesita revisión. Rediseñé las señales de la herramienta para que pudiera identificar el siguiente paso de un vistazo.",
+        'hero-summary': "Durante la clasificación, el equipo <strong>tiene segundos para decidir</strong> qué hacer con cada paquete. Rediseñé las señales que indican cuáles requieren revisión y dónde colocar los que siguen el flujo habitual.",
         'nda-disclaimer': "Esta versión del caso se centra en el proceso de diseño, las decisiones y los aprendizajes. Las propuestas finales se reservan por confidencialidad.",
         'tag-sorting': "Clasificación de paquetes",
         'tag-contextual': "Investigación en campo",
@@ -738,7 +738,7 @@
         's1-p3': 'Hice investigación en campo para entender cómo se clasificaban los paquetes y en qué momentos surgían dudas. Con base en lo que observé, diseñé señales visuales y reorganicé la pantalla para aclarar qué hacer con cada paquete.',
         's2-title': 'El usuario',
         's2-p1': 'El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología. La handheld es su herramienta de trabajo principal y la usa todo el día.',
-        's2-flow': "Los paquetes avanzan por una cinta y pasan por varias manos. Una persona los escanea, otra retira los que corresponden a su zona y una tercera los coloca en la posición asignada. Los paquetes con anomalía se revisan al final de la cinta para definir cómo procesarlos.",
+        "s2-flow": "El primer escaneo genera la etiqueta. En el flujo habitual, un operador se guía por ella para retirar el paquete de la cinta y dejarlo en un carrito. Después, otro operador lo vuelve a escanear para ver en qué posición debe colocarlo. Los paquetes con anomalía siguen hasta el final de la cinta, donde el equipo consulta la etiqueta para decidir cómo procesarlos.",
         'th-aspect': 'Aspecto',
         'th-reality': 'Realidad del rep de inbound',
         'tr1-aspect': 'Entorno',
@@ -756,26 +756,26 @@
         'step2-title': 'Mapeo de tipos de clasificación',
         'step2-desc': "Revisamos qué anomalías ya contemplaba la herramienta y cuáles faltaba incorporar. Con ese mapa, definimos qué debía comunicar la etiqueta para reconocer un paquete que requería revisión y qué información ayudaría a decidir el siguiente paso.",
         'step3-title': 'Diseño de soluciones',
-        'step3-desc': 'Con el problema bien definido, se diseñaron tres intervenciones concretas: una etiqueta para paquetes con anomalía, pictogramas animados para indicar posicionamiento y una reestructuración completa de la pantalla.',
+        'step3-desc': 'Diseñamos una etiqueta para paquetes con anomalía y una pantalla que combinaba los componentes del Design System con un pictograma para indicar dónde colocar cada paquete.',
         'step4-title': 'Validación e implementación',
-        'step4-desc': 'Las soluciones se validaron con reps reales antes de implementarse. El feedback del campo determinó ajustes en el tamaño, la velocidad de las animaciones y la jerarquía visual de la pantalla restructurada.',
+        "step4-desc": "En el centro de servicio, los operadores probaron las etiquetas y la pantalla con el pictograma antes de la implementación.",
         's4-title': 'Decisiones clave',
         's4-p1': 'Tres decisiones de diseño concretas, cada una respondiendo a un problema específico que observamos en campo.',
         'd1-label': 'Decisión 01',
         'd1-title': 'Etiqueta para paquetes con anomalía',
         'd1-desc': "Diseñamos la <strong>etiqueta de anomalía</strong> para dos momentos. Mientras el paquete avanza por la cinta, un ícono permite reconocer de un vistazo que requiere revisión. Cuando el equipo lo revisa, la etiqueta indica cómo continuar y deja el motivo disponible si hace falta consultarlo.",
         'd2-label': 'Decisión 02',
-        'd2-title': 'Pictogramas animados de posicionamiento',
-        'd2-desc': "El código indicaba la posición, pero era difícil interpretarlo al ritmo de la cinta. Lo complementamos con un <strong>pictograma animado</strong> del contenedor que resalta la ubicación asignada al escanear el paquete.",
+        'd2-title': 'Pictograma para ubicar el paquete',
+        'd2-desc': "Al escanear un paquete del carrito, el operador veía un código de posición. Tenía un poco más de tiempo que en la cinta, pero el volumen de paquetes exigía ubicar cada uno rápido. Añadimos un <strong>pictograma del contenedor</strong> que parpadea en la posición asignada.",
         'd3-label': 'Decisión 03',
-        'd3-title': 'Restructuración de la pantalla',
-        'd3-desc': 'La pantalla original estaba saturada de información que el rep no necesitaba en el momento de clasificar. <strong>Redujimos a lo esencial</strong>: el tipo de paquete, la acción a tomar y la confirmación. Todo lo demás fue reubicado o eliminado. Menos información visible significa menos tiempo de procesamiento y menos errores.',
+        'd3-title': 'Design System en la pantalla',
+        "d3-desc": "En la pantalla que el operador consulta al colocar el paquete, mostramos el pictograma junto al código de posición. Para el resto de la información usamos <strong>componentes del Design System</strong>.",
         'img-label-caption': 'Etiqueta generada para identificar paquetes con anomalía',
         's5-title': 'Resultados y aprendizajes',
-        's5-p1': 'Por acuerdo de confidencialidad no puedo compartir métricas específicas del producto. Lo que sí puedo compartir es lo que aprendí y cómo cambió mi forma de diseñar.',
+        "s5-p1": "Ajustamos la tipografía de las etiquetas al formato estándar de impresión. En la pantalla de colocación, el cambio principal fue mostrar la posición asignada en el pictograma después del segundo escaneo.",
         'learn1': '<strong>Ir al campo no es opcional, es el diseño.</strong> Sin visitar el service center habría diseñado para un usuario imaginario. La presión, el ritmo y el entorno físico no se capturan en una entrevista. Hay que verlos.',
         'learn2': '<strong>Una señal visual clara vale más que mil palabras en una instrucción.</strong> La etiqueta de anomalía y los pictogramas animados funcionan porque eliminan la necesidad de interpretar. Cuando el usuario está bajo presión, no puede permitirse leer.',
-        'learn3': '<strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo. Reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.',
+        'learn3': '<strong>El formato y el ritmo de trabajo guían el diseño.</strong> El espacio de la etiqueta y el movimiento de la cinta marcaron qué información debía leerse de un vistazo.',
         'learn4': '<strong>Los errores de clasificación tienen consecuencias en el mundo real.</strong> Diseñar para logística me enseñó a pensar en el impacto aguas abajo de cada decisión de interfaz. Un error de diseño no es solo un problema de UX. Puede ser un paquete perdido o una entrega fallida.',
         'project-footer-label': "Navegación entre proyectos",
         'project-footer-prev': "Proyecto anterior",
@@ -800,7 +800,7 @@
         'nav-contact': "Let's talk",
         'nda-badge': "Process and learnings",
         'hero-title': "Inbound & Sorting",
-        'hero-summary': "As a package moves along the conveyor, the operator <strong>has seconds to decide</strong> where it goes or whether it needs review. I redesigned the tool’s visual cues so the operator could see the next step at a glance.",
+        'hero-summary': "During sorting, the team <strong>has seconds to decide</strong> what to do with each package. I redesigned the cues that show which packages need review and where to place those that follow the usual flow.",
         'nda-disclaimer': "This version of the case study focuses on the design process, decisions, and learnings. The final designs are withheld for confidentiality.",
         'tag-sorting': "Package sorting",
         'tag-contextual': "Field research",
@@ -814,7 +814,7 @@
         's1-p3': 'I conducted field research to understand how the team sorted packages and where they hesitated. Based on what I observed, I designed visual cues and reorganized the screen to make it clear what to do with each package.',
         's2-title': 'The user',
         's2-p1': 'The primary user of this tool is the <strong>inbound rep</strong>: the person who receives packages at the service center and sorts them using a handheld scanner. They are not new to technology. The handheld is their main work device and they use it all day.',
-        's2-flow': "Packages move along a conveyor and pass through several hands. One person scans them, another picks the packages assigned to their area, and a third places them in the assigned location. Packages with anomalies are reviewed at the end of the conveyor to determine how to process them.",
+        "s2-flow": "The first scan generates the label. In the usual flow, an operator uses that label to pick the package off the conveyor and put it on a cart. Another operator then scans it again to see where to place it. Packages with anomalies continue to the end of the conveyor, where the team checks the label to decide how to process them.",
         'th-aspect': 'Aspect',
         'th-reality': 'Reality for the inbound rep',
         'tr1-aspect': 'Environment',
@@ -832,26 +832,26 @@
         'step2-title': 'Classification type mapping',
         'step2-desc': "We reviewed which anomalies the tool already covered and which still needed to be added. That helped us decide what the label should show to flag a package for review and what information would help the team decide what to do next.",
         'step3-title': 'Solution design',
-        'step3-desc': 'With the problem well defined, three concrete interventions were designed: a label for packages with anomalies, animated pictograms for positioning guidance, and a complete screen restructuring.',
+        'step3-desc': 'We designed a label for packages with anomalies and a screen that combined design system components with a pictogram showing where to place each package.',
         'step4-title': 'Validation & implementation',
-        'step4-desc': 'Solutions were validated with real reps before implementation. Field feedback drove adjustments to size, animation speed, and the visual hierarchy of the restructured screen.',
+        "step4-desc": "Before implementation, service center operators tested the labels and the screen with the pictogram.",
         's4-title': 'Key decisions',
         's4-p1': 'Three concrete design decisions, each responding to a specific problem observed in the field.',
         'd1-label': 'Decision 01',
         'd1-title': 'Label for packages with anomalies',
         'd1-desc': "We designed the <strong>anomaly label</strong> for two moments. While the package moves along the conveyor, an icon flags it for review at a glance. When the team reviews it, the label shows what to do next and makes the reason available if needed.",
         'd2-label': 'Decision 02',
-        'd2-title': 'Animated positioning pictograms',
-        'd2-desc': "The code indicated the position, but it was hard to interpret at the pace of the conveyor. We paired it with an <strong>animated pictogram</strong> of the container that highlights the assigned location when the package is scanned.",
+        'd2-title': 'Pictogram showing where to place the package',
+        'd2-desc': "When scanning a package from the cart, the operator saw a location code. They had a little more time than at the conveyor, but the volume of packages still meant they had to find each position quickly. We added a <strong>pictogram of the container</strong> that flashes at the assigned position.",
         'd3-label': 'Decision 03',
-        'd3-title': 'Screen restructuring',
-        'd3-desc': "The original screen was saturated with information the rep didn't need at the moment of classification. <strong>We reduced it to the essentials</strong>: the package type, the action to take, and the confirmation. Everything else was relocated or removed. Less visible information means less processing time and fewer errors.",
+        'd3-title': 'Design system components',
+        "d3-desc": "On the screen operators check when placing a package, we showed the pictogram next to the location code. We used <strong>design system components</strong> to display the rest of the information.",
         'img-label-caption': 'Label generated to identify packages with anomalies',
         's5-title': 'Results & learnings',
-        's5-p1': "Due to an NDA I cannot share specific product metrics. What I can share is what I learned and how it changed my approach to design.",
+        "s5-p1": "We adjusted the label typography to fit the standard print format. On the placement screen, the main change was showing the assigned position in the pictogram after the second scan.",
         'learn1': "<strong>Going to the field isn't optional. It is the design.</strong> Without visiting the service center I would have designed for an imaginary user. The pressure, the pace, and the physical environment can't be captured in an interview. You have to see them.",
         'learn2': '<strong>A clear visual signal is worth more than a thousand words in an instruction.</strong> The anomaly label and animated pictograms work because they eliminate the need to interpret. When users are under pressure, they cannot afford to read.',
-        'learn3': '<strong>Removing information is also design.</strong> The screen restructuring added nothing new. It reorganized and eliminated. Sometimes the most valuable design decision is deciding what not to show.',
+        'learn3': '<strong>Format and pace shape the design.</strong> The space on the label and the pace of the conveyor determined what operators needed to read at a glance.',
         'learn4': '<strong>Classification errors have real-world consequences.</strong> Designing for logistics taught me to think about the downstream impact of every interface decision. A design error is not just a UX problem. It can be a lost package or a failed delivery.',
         'project-footer-label': "Project navigation",
         'project-footer-prev': "Previous project",
