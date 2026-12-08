@@ -95,14 +95,27 @@
   }
 
   .content-col :is(.user-table, .evidence-table) thead th {
-    width: 50%;
     font-size: 11px;
     letter-spacing: 0.09em;
+  }
+
+  .content-col :is(.user-table, .evidence-table) thead th:first-child {
+    width: 50%;
+  }
+
+  .content-col .user-table--short-labels thead th:first-child {
+    width: 35%;
   }
 
   .content-col table:is(.user-table, .evidence-table) :is(th, td) {
     padding-inline: var(--space-xs);
     white-space: normal;
     overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 386px) {
+  .content-col .user-table--short-labels thead th:first-child {
+    width: 124px;
   }
 }
