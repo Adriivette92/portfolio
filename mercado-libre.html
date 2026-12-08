@@ -63,102 +63,6 @@
     }
     .skip-link:focus { top: var(--space-sm); }
 
-    /* ===== NAV ===== */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: var(--space-sm) var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15,15,15,0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .nav-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      text-decoration: none;
-      transition: color var(--transition);
-    }
-    .nav-back:hover, .nav-back:focus-visible { color: var(--color-text); }
-    .nav-back svg { flex-shrink: 0; }
-    .nav-divider {
-      width: 1px;
-      height: 20px;
-      background: var(--color-border);
-    }
-    .nav-logo {
-      font-weight: 800;
-      font-size: 18px;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .nav-links {
-      display: flex;
-      gap: var(--space-lg);
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      transition: color var(--transition);
-    }
-    .nav-links a:hover,
-    .nav-links a:focus-visible { color: var(--color-text); }
-    .nav-cta {
-      background: var(--color-accent);
-      color: #0f0f0f !important;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: 100px;
-      font-weight: 700 !important;
-      transition: opacity var(--transition) !important;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-
-    /* ===== LANG SWITCH ===== */
-    .lang-switch {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--color-bg-tag);
-      border: 1px solid var(--color-border);
-      border-radius: 100px;
-      padding: 3px;
-    }
-    .lang-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: var(--font);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--color-text-muted);
-      padding: 4px 10px;
-      border-radius: 100px;
-      transition: background var(--transition), color var(--transition);
-    }
-    .lang-btn.active {
-      background: var(--color-accent);
-      color: #0f0f0f;
-    }
-
     /* ===== LAYOUT ===== */
     .container {
       max-width: var(--max-w);
@@ -207,38 +111,7 @@
       border-radius: 100px;
       background: rgba(103,232,249,0.1);
       border: 1px solid rgba(103,232,249,0.2);
-      margin-bottom: var(--space-sm);
-    }
-    .case-hero-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-sm);
-    }
-    .company-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      background: rgba(103,232,249,0.08);
-      border: 1px solid rgba(103,232,249,0.2);
-      color: var(--color-accent-2);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 100px;
-    }
-    .year-badge {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--color-text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 100px;
+      margin-inline-start: auto;
     }
     .case-hero h1 {
       font-size: clamp(40px, 6vw, 72px);
@@ -278,25 +151,6 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--color-text-muted);
-    }
-    .meta-chip.highlight {
-      background: rgba(244,114,182,0.1);
-      border-color: rgba(244,114,182,0.25);
-      color: var(--color-accent);
-    }
-    .next-project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-text-muted);
-      text-decoration: none;
-      transition: color var(--transition), gap var(--transition);
-    }
-    .next-project-link:hover, .next-project-link:focus-visible {
-      color: var(--color-text);
-      gap: 10px;
     }
 
     /* ===== MOCKUP PLACEHOLDER ===== */
@@ -557,99 +411,6 @@
     }
     .learning-text strong { color: var(--color-text); }
 
-    /* ===== FOOTER DEL CASO ===== */
-    .case-footer-section {
-      padding: var(--space-xl) 0;
-      border-top: 1px solid var(--color-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-text-muted);
-      text-decoration: none;
-      transition: color var(--transition), gap var(--transition);
-    }
-    .back-link:hover, .back-link:focus-visible {
-      color: var(--color-text);
-      gap: 10px;
-    }
-
-    /* ===== MÁS PROYECTOS ===== */
-    .more-projects {
-      padding: var(--space-xl) 0;
-      border-top: 1px solid var(--color-border);
-    }
-    .more-projects-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--color-accent);
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      margin-bottom: var(--space-md);
-    }
-    .more-projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-    .confidential-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--color-accent-2);
-      padding: 3px 8px;
-      border-radius: 100px;
-      background: rgba(103,232,249,0.1);
-      border: 1px solid rgba(103,232,249,0.2);
-    }
-    .more-project-card {
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      padding: var(--space-md);
-      text-decoration: none;
-      transition: border-color var(--transition), transform var(--transition);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .more-project-card:hover, .more-project-card:focus-visible {
-      border-color: rgba(255,255,255,0.2);
-      transform: translateY(-2px);
-    }
-    .mp-company {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-    .mp-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--color-text);
-      line-height: 1.3;
-    }
-    .mp-arrow {
-      font-size: 13px;
-      color: var(--color-accent);
-      margin-top: 4px;
-    }
-    @media (max-width: 600px) {
-      .more-projects-grid { grid-template-columns: 1fr; }
-    }
-
     /* ===== FOOTER PÁGINA ===== */
     footer {
       padding: var(--space-lg) 0;
@@ -663,16 +424,11 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       :root { --space-xl: 48px; }
-      nav {
-        padding: var(--space-sm);
-      }
-      .nav-links { display: none; }
       .process-steps { grid-template-columns: 1fr; }
       .metrics-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 480px) {
       .metrics-grid { grid-template-columns: 1fr; }
-      .case-footer-section { flex-direction: column; align-items: flex-start; }
     }
 
     /* ===== PASSWORD GATE ===== */
@@ -774,6 +530,9 @@
       75% { transform: translateX(6px); }
     }
   </style>
+  <link rel="stylesheet" href="project-header.css" />
+  <link rel="stylesheet" href="project-footer.css" />
+  <link rel="stylesheet" href="portfolio-nav.css" />
 </head>
 <body>
 
@@ -789,7 +548,7 @@
       <h2 id="pw-title" data-i18n="pw-title">Contenido protegido</h2>
       <p data-i18n-html="pw-desc">Este caso cubre el proceso y los aprendizajes. Para ver el detalle, escríbeme a <a href="mailto:ciira818@gmail.com">ciira818@gmail.com</a> o por <a href="https://linkedin.com/in/adriivette92/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
       <form class="pw-gate-form" id="pw-form" onsubmit="return false;">
-        <input class="pw-input" id="pw-input" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña" />
+        <input class="pw-input" id="pw-input" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña" data-i18n-aria-label="pw-input-label" />
         <p class="pw-error" id="pw-error" role="alert" aria-live="polite"></p>
         <button class="pw-btn" type="submit" id="pw-submit" data-i18n="pw-btn">Acceder</button>
       </form>
@@ -805,26 +564,21 @@
   <a href="#main" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
 
   <!-- NAV -->
-  <nav aria-label="Navegación principal">
+  <nav class="project-site-header" aria-label="Navegación principal" data-i18n-aria-label="nav">
     <div class="nav-left">
-      <a href="index.html#casos" class="nav-back" aria-label="Volver a Proyectos">
+      <a href="index.html#casos" class="nav-back">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
+        <span class="nav-back-prefix" data-i18n="back-prefix">Volver a</span>
         <span data-i18n="nav-back">Proyectos</span>
       </a>
       <div class="nav-divider" aria-hidden="true"></div>
-      <a href="index.html" class="nav-logo" aria-label="Adrivette — inicio">Adrivette</a>
+      <span class="nav-logo">Adrivette</span>
     </div>
-    <ul class="nav-links" role="list">
-      <li><a href="index.html#sobre-mi" data-i18n="nav-about">Sobre mí</a></li>
-      <li><a href="index.html#casos" data-i18n="nav-work">Proyectos</a></li>
-      <li><a href="index.html#contacto" data-i18n="nav-contact">Hablemos</a></li>
-      <li><a href="index.html#cv" class="nav-cta">CV</a></li>
-    </ul>
-    <div class="lang-switch" role="group" aria-label="Select language">
-      <button class="lang-btn active" id="btn-es" onclick="setLang('es')" aria-pressed="true">🇲🇽 ES</button>
-      <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">🇺🇸 EN</button>
+    <div class="lang-switch" role="group" aria-label="Seleccionar idioma" data-i18n-aria-label="language">
+      <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')" aria-pressed="true">🇲🇽 ES</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">🇺🇸 EN</button>
     </div>
   </nav>
 
@@ -833,51 +587,49 @@
     <!-- HERO DEL CASO -->
     <header class="case-hero">
       <div class="content-col">
-        <div class="caso-nda-badge" aria-label="Proyecto confidencial">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M4 5V3.5a2 2 0 1 1 4 0V5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-          <span data-i18n="nda-badge">Confidencial — Proceso y aprendizajes</span>
-        </div>
         <div class="case-hero-meta">
-          <div class="company-badge">Mercado Libre</div>
-          <div class="year-badge">2026</div>
+          <div class="case-company">Mercado Libre <span class="case-year">· 2026</span></div>
+          <span class="caso-nda-badge" data-i18n="nda-badge">Proceso y aprendizajes</span>
         </div>
-        <h1 data-i18n="hero-title">Inbound &amp; Sorting — Clasificación en tiempo real</h1>
-        <p class="case-summary" data-i18n="hero-summary">Rediseño de la herramienta handheld que usan los reps para clasificar paquetes al momento de llegar al service center. El objetivo: que en segundos pudieran identificar si un paquete era normal, voluminoso o tenía una anomalía que lo bloqueara.</p>
-        <p class="nda-disclaimer" role="note" data-i18n-html="nda-disclaimer">
-          Por acuerdo de confidencialidad no puedo mostrar pantallas ni datos específicos del producto. Este caso de estudio se centra en el proceso, las decisiones de diseño y los aprendizajes.
-        </p>
-        <div class="meta-chips" role="list" aria-label="Metadatos del proyecto">
-          <span class="meta-chip" role="listitem" data-i18n="chip-logistics">Logística</span>
-          <span class="meta-chip" role="listitem">Handheld</span>
-          <span class="meta-chip" role="listitem" data-i18n="chip-research">Research contextual</span>
-          <span class="meta-chip highlight" role="listitem">Product Designer</span>
+        <h1 data-i18n="hero-title">Inbound &amp; Sorting</h1>
+        <p class="case-summary" data-i18n="hero-summary">Rediseñé una herramienta de clasificación para que los equipos de operación pudieran identificar qué hacer con cada paquete en segundos.</p>
+        <p class="nda-disclaimer" role="note" data-i18n="nda-disclaimer">Esta versión del caso se centra en el proceso de diseño, las decisiones y los aprendizajes. Las propuestas finales se reservan por confidencialidad.</p>
+        <div class="meta-chips" role="list">
+          <span class="meta-chip" role="listitem" data-i18n="tag-sorting">Clasificación de paquetes</span>
+          <span class="meta-chip" role="listitem" data-i18n="tag-contextual">Investigación en campo</span>
+          <span class="meta-chip" role="listitem" data-i18n="tag-hierarchy">Jerarquía visual</span>
         </div>
-        <a href="espacios.html" class="next-project-link" aria-label="Ver siguiente proyecto: Espacios — albo">
-          <span data-i18n="next-project">Ver siguiente proyecto</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="project-navigation">
+          <a class="project-nav-link" href="ui-kit.html" rel="prev">
+            <span class="project-nav-label" data-i18n="previous-project">Proyecto anterior: UI Kit &amp; Design System</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m14 5-7 7 7 7" />
+            </svg>
+          </a>
+          <a class="project-nav-link" href="accenture.html" rel="next">
+            <span class="project-nav-label" data-i18n="next-project">Siguiente proyecto: Accenture</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </header>
 
     <!-- GIF PROCESO -->
     <div class="content-col">
       <figure style="margin: var(--space-xl) 0;">
-        <img src="assets/handheld.gif" alt="Rep usando la handheld para clasificar paquetes en el service center" style="width: 60%; display: block; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--color-border);" />
+        <img src="assets/handheld.gif" alt="Rep usando la handheld para clasificar paquetes en el service center" data-i18n-alt="case-image-1-alt" style="width: 60%; display: block; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--color-border);" />
       </figure>
     </div>
 
-    <!-- EL RETO -->
+    <!-- EL PROBLEMA -->
     <section class="case-section" aria-labelledby="reto-title">
       <div class="content-col">
         <p class="section-label" aria-hidden="true">01</p>
-        <h2 id="reto-title" class="section-title" data-i18n="s1-title">El reto</h2>
+        <h2 id="reto-title" class="section-title" data-i18n="s1-title">El problema</h2>
         <p class="body-text" data-i18n="s1-p1">
-          Cuando un paquete llega al service center, el rep tiene que tomar una decisión rápida: ¿es mercancía normal, es voluminoso, o tiene una anomalía que impide que salga a entrega? Una clasificación incorrecta tiene consecuencias directas — el paquete llega tarde, se pierde, o peor: es entregado cuando no debería serlo.
+          Cuando un paquete llega al service center, el rep tiene que tomar una decisión rápida: ¿sigue el flujo habitual o presenta una anomalía que requiere revisión? Una clasificación incorrecta tiene consecuencias directas. El paquete puede llegar tarde, perderse o entregarse cuando no corresponde.
         </p>
 
         <blockquote>
@@ -885,10 +637,10 @@
         </blockquote>
 
         <p class="body-text" data-i18n="s1-p2">
-          La herramienta handheld que usaban los reps para hacer esta tarea no estaba diseñada para ayudarlos a tomar esa decisión. La pantalla estaba saturada de información, no había señales visuales claras para distinguir los tipos de paquete y los casos con anomalía no tenían un tratamiento diferenciado. El rep tenía que interpretar — y en un service center con presión de tiempo, ruido y movimiento constante, eso generaba errores.
+          La herramienta handheld que usaban los reps para hacer esta tarea no estaba diseñada para ayudarlos a tomar esa decisión. La pantalla estaba saturada de información, no había señales visuales claras para distinguir los tipos de paquete y los casos con anomalía no tenían un tratamiento diferenciado. El rep tenía que interpretar. En un service center con presión de tiempo, ruido y movimiento constante, eso generaba errores.
         </p>
-        <p class="body-text" data-i18n-html="s1-p3">
-          Mi rol como <strong>Product Designer</strong> incluyó el research contextual en campo y el diseño de las soluciones que transformaron esa herramienta.
+        <p class="body-text" data-i18n="s1-p3">
+          Hice investigación en campo para entender cómo se clasificaban los paquetes y en qué momentos surgían dudas. Con base en lo que observé, diseñé señales visuales y reorganicé la pantalla para aclarar qué hacer con cada paquete.
         </p>
       </div>
     </section>
@@ -899,10 +651,13 @@
         <p class="section-label" aria-hidden="true">02</p>
         <h2 id="usuarios-title" class="section-title" data-i18n="s2-title">El usuario</h2>
         <p class="body-text" data-i18n-html="s2-p1">
-          El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología — la handheld es su herramienta de trabajo principal y la usa todo el día.
+          El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología. La handheld es su herramienta de trabajo principal y la usa todo el día.
+        </p>
+        <p class="body-text" data-i18n="s2-flow">
+          Los paquetes avanzan por una cinta y pasan por varias manos. Una persona los escanea, otra retira los que corresponden a su zona y una tercera los coloca en la posición asignada. Los paquetes con anomalía se revisan al final de la cinta para definir cómo procesarlos.
         </p>
 
-        <table class="user-table" aria-label="Contexto del usuario principal">
+        <table class="user-table" aria-label="Contexto del usuario principal" data-i18n-aria-label="user-table-label">
           <thead>
             <tr>
               <th scope="col" data-i18n="th-aspect">Aspecto</th>
@@ -916,11 +671,11 @@
             </tr>
             <tr>
               <td data-i18n="tr2-aspect">Herramienta</td>
-              <td data-i18n="tr2-reality">Handheld con escáner. Familiar para él — es su dispositivo de trabajo habitual.</td>
+              <td data-i18n="tr2-reality">Handheld con escáner. Ya conoce el dispositivo porque es su dispositivo de trabajo habitual.</td>
             </tr>
             <tr>
               <td data-i18n="tr3-aspect">Tarea crítica</td>
-              <td data-i18n="tr3-reality">Clasificar cada paquete como normal, voluminoso o con anomalía. Decisión rápida, consecuencias altas.</td>
+              <td data-i18n="tr3-reality">Identificar si el paquete sigue el flujo habitual o necesita revisión y actuar en segundos.</td>
             </tr>
             <tr>
               <td data-i18n="tr4-aspect">Condición física</td>
@@ -937,7 +692,7 @@
         <p class="section-label" aria-hidden="true">03</p>
         <h2 id="proceso-title" class="section-title" data-i18n="s3-title">Mi proceso</h2>
         <p class="body-text" data-i18n="s3-p1">
-          Antes de diseñar nada, fui al service center. No hay forma de entender este tipo de trabajo sin verlo en primera persona — las entrevistas no capturan la presión, el ritmo ni las microinteracciones que ocurren cuando alguien clasifica paquetes durante horas seguidas.
+          Antes de diseñar nada, fui al service center. No hay forma de entender este tipo de trabajo sin verlo en primera persona. Las entrevistas no capturan la presión, el ritmo ni las microinteracciones que ocurren cuando alguien clasifica paquetes durante horas seguidas.
         </p>
 
         <div class="process-steps">
@@ -949,7 +704,7 @@
           <div class="process-step">
             <div class="step-number" aria-hidden="true">02</div>
             <div class="step-title" data-i18n="step2-title">Mapeo de tipos de clasificación</div>
-            <p class="step-desc" data-i18n="step2-desc">Definir con precisión las tres categorías — mercancía normal, voluminoso, anomalía — y qué criterios determinaban cada una. Esta claridad conceptual fue el prerequisito para cualquier decisión de diseño.</p>
+            <p class="step-desc" data-i18n="step2-desc">Revisamos qué anomalías ya contemplaba la herramienta y cuáles faltaba incorporar. Con ese mapa, definimos qué debía comunicar la etiqueta para reconocer un paquete que requería revisión y qué información ayudaría a decidir el siguiente paso.</p>
           </div>
           <div class="process-step">
             <div class="step-number" aria-hidden="true">03</div>
@@ -978,12 +733,12 @@
           <div class="decision-card">
             <div class="decision-number" data-i18n="d1-label">Decisión 01</div>
             <div class="decision-title" data-i18n="d1-title">Etiqueta para paquetes con anomalía</div>
-            <p class="decision-desc" data-i18n-html="d1-desc">Creamos una <strong>etiqueta visual diferenciada</strong> que se genera para los paquetes que no deben ir a entrega. El rep la ve en la handheld al escanear el paquete y sabe inmediatamente que debe separarlo del flujo normal, sin necesidad de leer texto ni interpretar nada. La señal es inconfundible.</p>
+            <p class="decision-desc" data-i18n-html="d1-desc">Diseñamos la <strong>etiqueta de anomalía</strong> para dos momentos. Mientras el paquete avanza por la cinta, un ícono permite reconocer de un vistazo que requiere revisión. Cuando el equipo lo revisa, la etiqueta indica cómo continuar y deja el motivo disponible si hace falta consultarlo.</p>
           </div>
           <div class="decision-card">
             <div class="decision-number" data-i18n="d2-label">Decisión 02</div>
             <div class="decision-title" data-i18n="d2-title">Pictogramas animados de posicionamiento</div>
-            <p class="decision-desc" data-i18n-html="d2-desc">En lugar de texto que indica dónde acomodar el paquete, diseñamos <strong>pictogramas animados</strong> que muestran el movimiento exacto. La animación elimina la ambigüedad de instrucciones escritas y funciona de forma más rápida y universal — independientemente del idioma o la experiencia del rep.</p>
+            <p class="decision-desc" data-i18n-html="d2-desc">El código indicaba la posición, pero era difícil interpretarlo al ritmo de la cinta. Lo complementamos con un <strong>pictograma animado</strong> del contenedor que resalta la ubicación asignada al escanear el paquete.</p>
           </div>
           <div class="decision-card">
             <div class="decision-number" data-i18n="d3-label">Decisión 03</div>
@@ -993,7 +748,7 @@
         </div>
 
         <figure style="margin: var(--space-md) 0;">
-          <img src="assets/etiqueta.gif" alt="Etiqueta visual para paquetes con anomalía que no deben ir a entrega" style="width: 60%; display: block; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--color-border);" />
+          <img src="assets/etiqueta.gif" alt="Etiqueta visual para identificar paquetes con anomalía" data-i18n-alt="case-image-2-alt" style="width: 60%; display: block; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--color-border);" />
           <figcaption style="margin-top: var(--space-xs); font-size: 13px; color: var(--color-text-muted); text-align: center;" data-i18n="img-label-caption">Etiqueta generada para identificar paquetes con anomalía</figcaption>
         </figure>
       </div>
@@ -1008,14 +763,14 @@
           Por acuerdo de confidencialidad no puedo compartir métricas específicas del producto. Lo que sí puedo compartir es lo que aprendí y cómo cambió mi forma de diseñar.
         </p>
 
-        <div class="learnings-list" role="list" aria-label="Aprendizajes clave">
+        <div class="learnings-list" role="list" aria-label="Aprendizajes clave" data-i18n-aria-label="learnings-label">
           <div class="learning-item" role="listitem">
             <div class="learning-icon" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2 7l3.5 3.5L12 3" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <p class="learning-text" data-i18n-html="learn1"><strong>Ir al campo no es opcional, es el diseño.</strong> Sin visitar el service center habría diseñado para un usuario imaginario. La presión, el ritmo y el entorno físico no se capturan en una entrevista — hay que verlos.</p>
+            <p class="learning-text" data-i18n-html="learn1"><strong>Ir al campo no es opcional, es el diseño.</strong> Sin visitar el service center habría diseñado para un usuario imaginario. La presión, el ritmo y el entorno físico no se capturan en una entrevista. Hay que verlos.</p>
           </div>
           <div class="learning-item" role="listitem">
             <div class="learning-icon" aria-hidden="true">
@@ -1031,7 +786,7 @@
                 <path d="M2 7l3.5 3.5L12 3" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <p class="learning-text" data-i18n-html="learn3"><strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo — reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.</p>
+            <p class="learning-text" data-i18n-html="learn3"><strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo. Reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.</p>
           </div>
           <div class="learning-item" role="listitem">
             <div class="learning-icon" aria-hidden="true">
@@ -1039,48 +794,36 @@
                 <path d="M2 7l3.5 3.5L12 3" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <p class="learning-text" data-i18n-html="learn4"><strong>Los errores de clasificación tienen consecuencias en el mundo real.</strong> Diseñar para logística me enseñó a pensar en el impacto aguas abajo de cada decisión de interfaz. Un error de diseño no es solo un problema de UX — puede ser un paquete perdido o una entrega fallida.</p>
+            <p class="learning-text" data-i18n-html="learn4"><strong>Los errores de clasificación tienen consecuencias en el mundo real.</strong> Diseñar para logística me enseñó a pensar en el impacto aguas abajo de cada decisión de interfaz. Un error de diseño no es solo un problema de UX. Puede ser un paquete perdido o una entrega fallida.</p>
           </div>
         </div>
       </div>
     </section>
 
-  </main>
-
-  <!-- MÁS PROYECTOS -->
-  <div class="container">
-    <div class="more-projects">
-      <p class="more-projects-label" data-i18n="more-label">Más proyectos</p>
-      <div class="more-projects-grid">
-        <a href="ui-kit.html" class="more-project-card">
-          <span class="mp-company">albo · 2021</span>
-          <span class="mp-title">UI KIT &amp; Design System</span>
-          <span class="mp-arrow">→</span>
+    <div class="container project-footer" id="navegacion-proyectos">
+      <nav class="project-footer-nav" aria-label="Navegación entre proyectos" data-i18n-aria-label="project-footer-label">
+        <a class="project-footer-link" href="ui-kit.html" rel="prev">
+          <span class="project-footer-direction">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="project-footer-prev">Proyecto anterior</span>
+          </span>
+          <span class="project-footer-title" data-i18n="project-footer-prev-title">UI Kit &amp; Design System</span>
         </a>
-        <a href="espacios.html" class="more-project-card">
-          <span class="mp-company">albo · 2020</span>
-          <span class="mp-title">Espacios</span>
-          <span class="mp-arrow">→</span>
+        <a class="project-footer-link" href="accenture.html" rel="next">
+          <span class="project-footer-direction">
+            <span aria-hidden="true">→</span>
+            <span data-i18n="project-footer-next">Siguiente proyecto</span>
+          </span>
+          <span class="project-footer-title" data-i18n="project-footer-next-title">Apertura de cuentas de nómina</span>
         </a>
-        <a href="accenture.html" class="more-project-card">
-          <span class="mp-company">Accenture · 2019</span>
-          <span class="mp-title" data-i18n="mp-accenture-title">Plataforma financiera</span>
-          <span class="mp-arrow">→</span>
-        </a>
-      </div>
-      <a href="index.html#casos" class="back-link">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span data-i18n="back-link">Volver al portfolio</span>
-      </a>
+      </nav>
     </div>
-  </div>
+  </main>
 
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p><span data-i18n="footer-designed">Diseñado con ❤️ por</span> <a href="index.html" aria-label="Adrivette — portfolio principal">Adrivette</a> · <span aria-hidden="true">2026</span></p>
+      <p><span data-i18n="footer-designed">Diseñado con ❤️ por</span> <a href="index.html" aria-label="Adrivette, inicio del portafolio" data-i18n-aria-label="portfolio-home-label">Adrivette</a> · <span aria-hidden="true">2026</span></p>
     </div>
   </footer>
 
@@ -1120,6 +863,15 @@
   (function() {
     const translations = {
       es: {
+        'case-image-1-alt': "Rep usando la handheld para clasificar paquetes en el service center",
+        'case-image-2-alt': "Etiqueta visual para identificar paquetes con anomalía",
+        'user-table-label': "Contexto del usuario principal",
+        'learnings-label': "Aprendizajes clave",
+        'portfolio-home-label': "Adrivette, inicio del portafolio",
+        'pw-input-label': "Contraseña",
+        'nav': 'Navegación principal',
+        'back-prefix': 'Volver a',
+        'language': 'Seleccionar idioma',
         'skip': 'Saltar al contenido principal',
         'nav-back': 'Proyectos',
         'nav-about': 'Sobre mí',
@@ -1129,36 +881,39 @@
         'pw-desc': 'Este caso cubre el proceso y los aprendizajes. Para ver el detalle, escríbeme a <a href="mailto:ciira818@gmail.com">ciira818@gmail.com</a> o por <a href="https://linkedin.com/in/adriivette92/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.',
         'pw-btn': 'Acceder',
         'pw-back': 'Volver al portfolio',
-        'nda-badge': 'Confidencial — Proceso y aprendizajes',
-        'hero-title': 'Inbound & Sorting — Clasificación en tiempo real',
-        'hero-summary': 'Rediseño de la herramienta handheld que usan los reps para clasificar paquetes al momento de llegar al service center. El objetivo: que en segundos pudieran identificar si un paquete era normal, voluminoso o tenía una anomalía que lo bloqueara.',
-        'nda-disclaimer': 'Por acuerdo de confidencialidad no puedo mostrar pantallas ni datos específicos del producto. Este caso de estudio se centra en el proceso, las decisiones de diseño y los aprendizajes.',
-        'chip-logistics': 'Logística',
-        'chip-research': 'Research contextual',
-        'next-project': 'Ver siguiente proyecto',
-        's1-title': 'El reto',
-        's1-p1': 'Cuando un paquete llega al service center, el rep tiene que tomar una decisión rápida: ¿es mercancía normal, es voluminoso, o tiene una anomalía que impide que salga a entrega? Una clasificación incorrecta tiene consecuencias directas — el paquete llega tarde, se pierde, o peor: es entregado cuando no debería serlo.',
+        'nda-badge': "Proceso y aprendizajes",
+        'hero-title': "Inbound & Sorting",
+        'hero-summary': "Rediseñé una herramienta de clasificación para que los equipos de operación pudieran identificar qué hacer con cada paquete en segundos.",
+        'nda-disclaimer': "Esta versión del caso se centra en el proceso de diseño, las decisiones y los aprendizajes. Las propuestas finales se reservan por confidencialidad.",
+        'tag-sorting': "Clasificación de paquetes",
+        'tag-contextual': "Investigación en campo",
+        'tag-hierarchy': "Jerarquía visual",
+        'previous-project': "Proyecto anterior: UI Kit & Design System",
+        'next-project': "Siguiente proyecto: Accenture",
+        's1-title': "El problema",
+        's1-p1': "Cuando un paquete llega al service center, el rep tiene que tomar una decisión rápida: ¿sigue el flujo habitual o presenta una anomalía que requiere revisión? Una clasificación incorrecta tiene consecuencias directas. El paquete puede llegar tarde, perderse o entregarse cuando no corresponde.",
         's1-quote': '"Una mala clasificación no se nota en el service center. Se nota cuando el paquete llega al lugar equivocado o no llega nunca."',
-        's1-p2': 'La herramienta handheld que usaban los reps para hacer esta tarea no estaba diseñada para ayudarlos a tomar esa decisión. La pantalla estaba saturada de información, no había señales visuales claras para distinguir los tipos de paquete y los casos con anomalía no tenían un tratamiento diferenciado. El rep tenía que interpretar — y en un service center con presión de tiempo, ruido y movimiento constante, eso generaba errores.',
-        's1-p3': 'Mi rol como <strong>Product Designer</strong> incluyó el research contextual en campo y el diseño de las soluciones que transformaron esa herramienta.',
+        's1-p2': 'La herramienta handheld que usaban los reps para hacer esta tarea no estaba diseñada para ayudarlos a tomar esa decisión. La pantalla estaba saturada de información, no había señales visuales claras para distinguir los tipos de paquete y los casos con anomalía no tenían un tratamiento diferenciado. El rep tenía que interpretar. En un service center con presión de tiempo, ruido y movimiento constante, eso generaba errores.',
+        's1-p3': 'Hice investigación en campo para entender cómo se clasificaban los paquetes y en qué momentos surgían dudas. Con base en lo que observé, diseñé señales visuales y reorganicé la pantalla para aclarar qué hacer con cada paquete.',
         's2-title': 'El usuario',
-        's2-p1': 'El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología — la handheld es su herramienta de trabajo principal y la usa todo el día.',
+        's2-p1': 'El usuario principal de esta herramienta es el <strong>rep de inbound</strong>: la persona que recibe los paquetes en el service center y los clasifica usando una handheld con escáner. No es un usuario nuevo en tecnología. La handheld es su herramienta de trabajo principal y la usa todo el día.',
+        's2-flow': "Los paquetes avanzan por una cinta y pasan por varias manos. Una persona los escanea, otra retira los que corresponden a su zona y una tercera los coloca en la posición asignada. Los paquetes con anomalía se revisan al final de la cinta para definir cómo procesarlos.",
         'th-aspect': 'Aspecto',
         'th-reality': 'Realidad del rep de inbound',
         'tr1-aspect': 'Entorno',
         'tr1-reality': 'Service center con alto flujo de paquetes, ruido constante y presión de tiempo.',
         'tr2-aspect': 'Herramienta',
-        'tr2-reality': 'Handheld con escáner. Familiar para él — es su dispositivo de trabajo habitual.',
+        'tr2-reality': 'Handheld con escáner. Ya conoce el dispositivo porque es su dispositivo de trabajo habitual.',
         'tr3-aspect': 'Tarea crítica',
-        'tr3-reality': 'Clasificar cada paquete como normal, voluminoso o con anomalía. Decisión rápida, consecuencias altas.',
+        'tr3-reality': "Identificar si el paquete sigue el flujo habitual o necesita revisión y actuar en segundos.",
         'tr4-aspect': 'Condición física',
         'tr4-reality': 'De pie, en movimiento, con las manos ocupadas. No puede detenerse a leer.',
         's3-title': 'Mi proceso',
-        's3-p1': 'Antes de diseñar nada, fui al service center. No hay forma de entender este tipo de trabajo sin verlo en primera persona — las entrevistas no capturan la presión, el ritmo ni las microinteracciones que ocurren cuando alguien clasifica paquetes durante horas seguidas.',
+        's3-p1': 'Antes de diseñar nada, fui al service center. No hay forma de entender este tipo de trabajo sin verlo en primera persona. Las entrevistas no capturan la presión, el ritmo ni las microinteracciones que ocurren cuando alguien clasifica paquetes durante horas seguidas.',
         'step1-title': 'Research en el service center',
         'step1-desc': 'Observación directa de los reps durante su jornada real. El objetivo era entender cómo tomaban la decisión de clasificación, dónde dudaban y qué señales buscaban en la pantalla para confirmar que habían hecho bien su trabajo.',
         'step2-title': 'Mapeo de tipos de clasificación',
-        'step2-desc': 'Definir con precisión las tres categorías — mercancía normal, voluminoso, anomalía — y qué criterios determinaban cada una. Esta claridad conceptual fue el prerequisito para cualquier decisión de diseño.',
+        'step2-desc': "Revisamos qué anomalías ya contemplaba la herramienta y cuáles faltaba incorporar. Con ese mapa, definimos qué debía comunicar la etiqueta para reconocer un paquete que requería revisión y qué información ayudaría a decidir el siguiente paso.",
         'step3-title': 'Diseño de soluciones',
         'step3-desc': 'Con el problema bien definido, se diseñaron tres intervenciones concretas: una etiqueta para paquetes con anomalía, pictogramas animados para indicar posicionamiento y una reestructuración completa de la pantalla.',
         'step4-title': 'Validación e implementación',
@@ -1167,26 +922,37 @@
         's4-p1': 'Tres decisiones de diseño concretas, cada una respondiendo a un problema específico que observamos en campo.',
         'd1-label': 'Decisión 01',
         'd1-title': 'Etiqueta para paquetes con anomalía',
-        'd1-desc': 'Creamos una <strong>etiqueta visual diferenciada</strong> que se genera para los paquetes que no deben ir a entrega. El rep la ve en la handheld al escanear el paquete y sabe inmediatamente que debe separarlo del flujo normal, sin necesidad de leer texto ni interpretar nada. La señal es inconfundible.',
+        'd1-desc': "Diseñamos la <strong>etiqueta de anomalía</strong> para dos momentos. Mientras el paquete avanza por la cinta, un ícono permite reconocer de un vistazo que requiere revisión. Cuando el equipo lo revisa, la etiqueta indica cómo continuar y deja el motivo disponible si hace falta consultarlo.",
         'd2-label': 'Decisión 02',
         'd2-title': 'Pictogramas animados de posicionamiento',
-        'd2-desc': 'En lugar de texto que indica dónde acomodar el paquete, diseñamos <strong>pictogramas animados</strong> que muestran el movimiento exacto. La animación elimina la ambigüedad de instrucciones escritas y funciona de forma más rápida y universal — independientemente del idioma o la experiencia del rep.',
+        'd2-desc': "El código indicaba la posición, pero era difícil interpretarlo al ritmo de la cinta. Lo complementamos con un <strong>pictograma animado</strong> del contenedor que resalta la ubicación asignada al escanear el paquete.",
         'd3-label': 'Decisión 03',
         'd3-title': 'Restructuración de la pantalla',
         'd3-desc': 'La pantalla original estaba saturada de información que el rep no necesitaba en el momento de clasificar. <strong>Redujimos a lo esencial</strong>: el tipo de paquete, la acción a tomar y la confirmación. Todo lo demás fue reubicado o eliminado. Menos información visible significa menos tiempo de procesamiento y menos errores.',
         'img-label-caption': 'Etiqueta generada para identificar paquetes con anomalía',
         's5-title': 'Resultados y aprendizajes',
         's5-p1': 'Por acuerdo de confidencialidad no puedo compartir métricas específicas del producto. Lo que sí puedo compartir es lo que aprendí y cómo cambió mi forma de diseñar.',
-        'learn1': '<strong>Ir al campo no es opcional, es el diseño.</strong> Sin visitar el service center habría diseñado para un usuario imaginario. La presión, el ritmo y el entorno físico no se capturan en una entrevista — hay que verlos.',
+        'learn1': '<strong>Ir al campo no es opcional, es el diseño.</strong> Sin visitar el service center habría diseñado para un usuario imaginario. La presión, el ritmo y el entorno físico no se capturan en una entrevista. Hay que verlos.',
         'learn2': '<strong>Una señal visual clara vale más que mil palabras en una instrucción.</strong> La etiqueta de anomalía y los pictogramas animados funcionan porque eliminan la necesidad de interpretar. Cuando el usuario está bajo presión, no puede permitirse leer.',
-        'learn3': '<strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo — reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.',
-        'learn4': '<strong>Los errores de clasificación tienen consecuencias en el mundo real.</strong> Diseñar para logística me enseñó a pensar en el impacto aguas abajo de cada decisión de interfaz. Un error de diseño no es solo un problema de UX — puede ser un paquete perdido o una entrega fallida.',
-        'back-link': 'Volver al portfolio',
-        'more-label': 'Más proyectos',
-        'mp-accenture-title': 'Plataforma financiera',
+        'learn3': '<strong>Quitar información también es diseño.</strong> La reestructuración de pantalla no añadió nada nuevo. Reorganizó y eliminó. A veces la decisión de diseño más valiosa es decidir qué no mostrar.',
+        'learn4': '<strong>Los errores de clasificación tienen consecuencias en el mundo real.</strong> Diseñar para logística me enseñó a pensar en el impacto aguas abajo de cada decisión de interfaz. Un error de diseño no es solo un problema de UX. Puede ser un paquete perdido o una entrega fallida.',
+        'project-footer-label': "Navegación entre proyectos",
+        'project-footer-prev': "Proyecto anterior",
+        'project-footer-prev-title': "UI Kit & Design System",
+        'project-footer-next': "Siguiente proyecto",
+        'project-footer-next-title': "Apertura de cuentas de nómina",
         'footer-designed': 'Diseñado con ❤️ por',
       },
       en: {
+        'case-image-1-alt': "Inbound operator using a handheld scanner to sort packages at the service center",
+        'case-image-2-alt': "Visual label identifying a package that needs additional review",
+        'user-table-label': "Primary user context",
+        'learnings-label': "Key learnings",
+        'portfolio-home-label': "Adrivette, portfolio home",
+        'pw-input-label': "Password",
+        'nav': 'Main navigation',
+        'back-prefix': 'Back to',
+        'language': 'Choose language',
         'skip': 'Skip to main content',
         'nav-back': 'Projects',
         'nav-about': 'About',
@@ -1195,37 +961,40 @@
         'pw-title': 'Protected content',
         'pw-desc': 'This case covers the process and learnings. For the full detail, reach out at <a href="mailto:ciira818@gmail.com">ciira818@gmail.com</a> or on <a href="https://linkedin.com/in/adriivette92/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.',
         'pw-btn': 'Access',
-        'pw-back': '← Back to portfolio',
-        'nda-badge': 'Confidential — Process & learnings',
-        'hero-title': 'Inbound & Sorting — Real-time classification',
-        'hero-summary': 'Redesign of the handheld tool reps use to sort packages as they arrive at the service center. The goal: enable them to identify in seconds whether a package was standard, oversized, or had an anomaly blocking delivery.',
-        'nda-disclaimer': 'Due to an NDA I cannot share screenshots or specific product data. This case study focuses on the process, design decisions, and learnings.',
-        'chip-logistics': 'Logistics',
-        'chip-research': 'Contextual research',
-        'next-project': 'Next project',
-        's1-title': 'The challenge',
-        's1-p1': 'When a package arrives at the service center, the rep has to make a fast decision: is it standard merchandise, oversized, or does it have an anomaly that prevents it from going out for delivery? An incorrect classification has direct consequences — the package arrives late, gets lost, or worse: gets delivered when it shouldn\'t.',
+        'pw-back': 'Back to portfolio',
+        'nda-badge': "Process and learnings",
+        'hero-title': "Inbound & Sorting",
+        'hero-summary': "I redesigned a sorting tool so operations teams could identify what to do with each package in seconds.",
+        'nda-disclaimer': "This version of the case study focuses on the design process, decisions, and learnings. The final designs are withheld for confidentiality.",
+        'tag-sorting': "Package sorting",
+        'tag-contextual': "Field research",
+        'tag-hierarchy': "Visual hierarchy",
+        'previous-project': "Previous project: UI Kit & Design System",
+        'next-project': "Next project: Accenture",
+        's1-title': "The problem",
+        's1-p1': "When a package arrives at the service center, the rep has to make a quick decision: can it follow the usual flow, or does it have an anomaly that needs review? An incorrect classification can delay a package, cause it to be lost, or send it out for delivery when it should be held back.",
         's1-quote': '"A bad classification isn\'t visible at the service center. You notice it when the package ends up in the wrong place or never arrives."',
-        's1-p2': "The handheld tool reps used for this task wasn't designed to help them make that decision. The screen was saturated with information, there were no clear visual signals to distinguish package types, and anomaly cases had no differentiated treatment. The rep had to interpret — and in a service center with time pressure, noise, and constant movement, that caused errors.",
-        's1-p3': 'My role as <strong>Product Designer</strong> included contextual field research and designing the solutions that transformed that tool.',
+        's1-p2': "The handheld tool reps used for this task wasn't designed to help them make that decision. The screen was saturated with information, there were no clear visual signals to distinguish package types, and anomaly cases had no differentiated treatment. The rep had to interpret. In a service center with time pressure, noise, and constant movement, that caused errors.",
+        's1-p3': 'I conducted field research to understand how the team sorted packages and where they hesitated. Based on what I observed, I designed visual cues and reorganized the screen to make it clear what to do with each package.',
         's2-title': 'The user',
-        's2-p1': 'The primary user of this tool is the <strong>inbound rep</strong>: the person who receives packages at the service center and sorts them using a handheld scanner. They are not new to technology — the handheld is their main work device and they use it all day.',
+        's2-p1': 'The primary user of this tool is the <strong>inbound rep</strong>: the person who receives packages at the service center and sorts them using a handheld scanner. They are not new to technology. The handheld is their main work device and they use it all day.',
+        's2-flow': "Packages move along a conveyor and pass through several hands. One person scans them, another picks the packages assigned to their area, and a third places them in the assigned location. Packages with anomalies are reviewed at the end of the conveyor to determine how to process them.",
         'th-aspect': 'Aspect',
         'th-reality': 'Reality for the inbound rep',
         'tr1-aspect': 'Environment',
         'tr1-reality': 'Service center with high package volume, constant noise, and time pressure.',
         'tr2-aspect': 'Tool',
-        'tr2-reality': 'Handheld scanner. Familiar to them — it\'s their regular work device.',
+        'tr2-reality': 'Handheld scanner. They know the device because it\'s their regular work device.',
         'tr3-aspect': 'Critical task',
-        'tr3-reality': 'Classify each package as standard, oversized, or anomaly. Fast decision, high consequences.',
+        'tr3-reality': "Identify whether a package can follow the usual flow or needs review, then act within seconds.",
         'tr4-aspect': 'Physical condition',
         'tr4-reality': 'Standing, in motion, hands occupied. Cannot stop to read.',
         's3-title': 'My process',
-        's3-p1': "Before designing anything, I went to the service center. There's no way to understand this kind of work without seeing it firsthand — interviews don't capture the pressure, the pace, or the micro-interactions that happen when someone sorts packages for hours on end.",
+        's3-p1': "Before designing anything, I went to the service center. There's no way to understand this kind of work without seeing it firsthand. Interviews don't capture the pressure, the pace, or the micro-interactions that happen when someone sorts packages for hours on end.",
         'step1-title': 'On-site research at the service center',
         'step1-desc': "Direct observation of reps during their actual shift. The goal was to understand how they made the classification decision, where they hesitated, and what signals they looked for on the screen to confirm they'd done their job correctly.",
         'step2-title': 'Classification type mapping',
-        'step2-desc': 'Precisely defining the three categories — standard merchandise, oversized, anomaly — and what criteria determined each one. This conceptual clarity was a prerequisite for any design decision.',
+        'step2-desc': "We reviewed which anomalies the tool already covered and which still needed to be added. That helped us decide what the label should show to flag a package for review and what information would help the team decide what to do next.",
         'step3-title': 'Solution design',
         'step3-desc': 'With the problem well defined, three concrete interventions were designed: a label for packages with anomalies, animated pictograms for positioning guidance, and a complete screen restructuring.',
         'step4-title': 'Validation & implementation',
@@ -1234,23 +1003,25 @@
         's4-p1': 'Three concrete design decisions, each responding to a specific problem observed in the field.',
         'd1-label': 'Decision 01',
         'd1-title': 'Label for packages with anomalies',
-        'd1-desc': 'We created a <strong>differentiated visual label</strong> generated for packages that must not go out for delivery. The rep sees it on the handheld when scanning the package and immediately knows to separate it from the normal flow — no need to read text or interpret anything. The signal is unmistakable.',
+        'd1-desc': "We designed the <strong>anomaly label</strong> for two moments. While the package moves along the conveyor, an icon flags it for review at a glance. When the team reviews it, the label shows what to do next and makes the reason available if needed.",
         'd2-label': 'Decision 02',
         'd2-title': 'Animated positioning pictograms',
-        'd2-desc': 'Instead of text indicating where to place the package, we designed <strong>animated pictograms</strong> showing the exact movement. The animation eliminates the ambiguity of written instructions and works faster and more universally — regardless of the rep\'s language or experience level.',
+        'd2-desc': "The code indicated the position, but it was hard to interpret at the pace of the conveyor. We paired it with an <strong>animated pictogram</strong> of the container that highlights the assigned location when the package is scanned.",
         'd3-label': 'Decision 03',
         'd3-title': 'Screen restructuring',
         'd3-desc': "The original screen was saturated with information the rep didn't need at the moment of classification. <strong>We reduced it to the essentials</strong>: the package type, the action to take, and the confirmation. Everything else was relocated or removed. Less visible information means less processing time and fewer errors.",
         'img-label-caption': 'Label generated to identify packages with anomalies',
         's5-title': 'Results & learnings',
         's5-p1': "Due to an NDA I cannot share specific product metrics. What I can share is what I learned and how it changed my approach to design.",
-        'learn1': "<strong>Going to the field isn't optional — it is the design.</strong> Without visiting the service center I would have designed for an imaginary user. The pressure, the pace, and the physical environment can't be captured in an interview — you have to see them.",
+        'learn1': "<strong>Going to the field isn't optional. It is the design.</strong> Without visiting the service center I would have designed for an imaginary user. The pressure, the pace, and the physical environment can't be captured in an interview. You have to see them.",
         'learn2': '<strong>A clear visual signal is worth more than a thousand words in an instruction.</strong> The anomaly label and animated pictograms work because they eliminate the need to interpret. When users are under pressure, they cannot afford to read.',
-        'learn3': '<strong>Removing information is also design.</strong> The screen restructuring added nothing new — it reorganized and eliminated. Sometimes the most valuable design decision is deciding what not to show.',
-        'learn4': '<strong>Classification errors have real-world consequences.</strong> Designing for logistics taught me to think about the downstream impact of every interface decision. A design error is not just a UX problem — it can be a lost package or a failed delivery.',
-        'back-link': 'Back to portfolio',
-        'more-label': 'More projects',
-        'mp-accenture-title': 'Financial platform',
+        'learn3': '<strong>Removing information is also design.</strong> The screen restructuring added nothing new. It reorganized and eliminated. Sometimes the most valuable design decision is deciding what not to show.',
+        'learn4': '<strong>Classification errors have real-world consequences.</strong> Designing for logistics taught me to think about the downstream impact of every interface decision. A design error is not just a UX problem. It can be a lost package or a failed delivery.',
+        'project-footer-label': "Project navigation",
+        'project-footer-prev': "Previous project",
+        'project-footer-prev-title': "UI Kit & Design System",
+        'project-footer-next': "Next project",
+        'project-footer-next-title': "Payroll account opening",
         'footer-designed': 'Designed with ❤️ by',
       }
     };
@@ -1260,6 +1031,15 @@
     window.setLang = function(lang) {
       currentLang = lang;
       const t = translations[lang];
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const description = t[el.dataset.i18nAlt];
+        if (description !== undefined) el.alt = description;
+      });
+      document.getElementById('pw-input').placeholder = t['pw-input-label'];
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.dataset.i18nAriaLabel;
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] !== undefined) el.textContent = t[key];

@@ -119,11 +119,27 @@
 
     /* ===== HERO ===== */
     .hero {
+      --color-hero-secondary: #adadad;
       padding-top: clamp(40px, 7vh, 100px);
-      padding-bottom: clamp(40px, 7vh, 100px);
+      --hero-bottom-space: clamp(40px, 7vh, 100px);
+      padding-bottom: var(--hero-bottom-space);
       min-height: 100svh;
       display: flex;
       align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero > .container {
+      position: relative;
+    }
+    .hero-color-trail {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mask-image: radial-gradient(circle, #000 1.45px, transparent 2.5px);
+      mask-size: 6px 6px;
     }
     .hero-inner {
       display: grid;
@@ -152,6 +168,9 @@
       margin-bottom: clamp(12px, 2vh, 24px);
       letter-spacing: -0.5px;
     }
+    .hero h1 > span {
+      text-shadow: 0 1px 4px var(--color-bg), 0 0 12px var(--color-bg);
+    }
     .hero h1 em {
       font-style: normal;
       background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
@@ -161,7 +180,7 @@
     }
     .hero-desc {
       font-size: 18px;
-      color: var(--color-text-muted);
+      color: var(--color-hero-secondary);
       line-height: 1.7;
       margin-bottom: clamp(16px, 3vh, 40px);
       max-width: 480px;
@@ -206,6 +225,14 @@
       border-color: rgba(255,255,255,0.3);
       transform: translateY(-1px);
     }
+    .hero-actions .btn-secondary {
+      background: var(--color-bg);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .hero-actions .btn-secondary:hover,
+    .hero-actions .btn-secondary:focus-visible {
+      border-color: var(--color-text);
+    }
     .hero-visual {
       display: flex;
       justify-content: center;
@@ -232,7 +259,7 @@
     }
     .hero-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-xs);
       margin-bottom: var(--space-sm);
     }
@@ -247,14 +274,21 @@
       color: var(--color-accent-2);
     }
     .hero-stat-label {
-      font-size: 11px;
-      color: var(--color-text-muted);
+      font-size: 12px;
+      color: var(--color-hero-secondary);
       margin-top: 2px;
     }
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--space-xs);
+      list-style: none;
+      margin-bottom: var(--space-sm);
+    }
+    .hero-tags .tag { color: var(--color-hero-secondary); }
+    .hero-card-approach {
+      color: var(--color-hero-secondary);
+      font-size: 14px;
     }
     .tag {
       background: var(--color-bg-tag);
@@ -288,39 +322,41 @@
       gap: var(--space-xl);
       align-items: start;
     }
-    .about-text p {
+    .about-text p:not(.section-label) {
       color: var(--color-text-muted);
       font-size: 17px;
       line-height: 1.8;
       margin-bottom: var(--space-md);
     }
     .about-text p strong { color: var(--color-text); }
-    .skills-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+    .skills-title {
+      color: var(--color-text-muted);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: var(--space-md);
     }
-    .skill-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
+    .skills-group {
+      border-top: 1px solid var(--color-border);
+      padding: 12px 0;
     }
-    .skill-name { font-weight: 600; font-size: 14px; }
-    .skill-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 100px;
-      background: rgba(244,114,182,0.15);
+    .skills-group:last-child { padding-bottom: 0; }
+    .skills-group-title {
       color: var(--color-accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
-    .skill-badge.cyan {
-      background: rgba(103,232,249,0.12);
-      color: var(--color-accent-2);
+    .skills-list { list-style: none; }
+    .skill-item {
+      display: inline;
+      color: var(--color-text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .skill-item + .skill-item::before {
+      content: "\00a0·\00a0";
+      content: "\00a0·\00a0" / "";
+      color: var(--color-text-muted);
     }
 
     /* ===== CASOS ===== */
@@ -413,6 +449,15 @@
       transition: background var(--transition);
     }
     .caso-card:hover .caso-arrow { background: var(--color-accent); }
+    .caso-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .caso-meta .caso-empresa { margin-bottom: 0; }
     .caso-nda-badge {
       display: inline-flex;
       align-items: center;
@@ -424,7 +469,7 @@
       border-radius: 100px;
       background: rgba(103,232,249,0.1);
       border: 1px solid rgba(103,232,249,0.2);
-      margin-bottom: var(--space-sm);
+      margin-inline-start: auto;
     }
 
     /* ===== CONTACTO ===== */
@@ -538,6 +583,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      .hero-color-trail { display: none; }
     }
 
     /* ===== SECCIÓN CONTACTO NUEVA ===== */
@@ -554,18 +600,64 @@
       gap: var(--space-sm);
     }
 
+    /* ===== RECOMENDACIONES ===== */
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .recommendation-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: var(--space-md);
+    }
+    .recommendation-card h3 {
+      margin-bottom: var(--space-xs);
+      color: var(--color-accent);
+      font-size: 16px;
+    }
+    .recommendation-card figure {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .recommendation-card blockquote {
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+    .recommendation-credit {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .recommendation-avatar {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .recommendation-credit strong,
+    .recommendation-source { display: block; }
+    .recommendation-source {
+      margin-top: 4px;
+      color: var(--color-text-muted);
+      font-size: 13px;
+    }
+
     /* ===== SECCIÓN CV ===== */
     #cv { background: var(--color-bg-card); border-top: 1px solid var(--color-border); }
     #contacto, #cv { position: relative; z-index: 1; isolation: isolate; }
     .cv-section-inner {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       gap: var(--space-xl);
     }
+    #cv .section-title { margin-bottom: 0; }
     .cv-btns { display: flex; gap: var(--space-sm); flex-shrink: 0; }
     @media (max-width: 768px) {
-      .cv-section-inner { flex-direction: column; align-items: flex-start; }
       .social-links-grid { grid-template-columns: 1fr; }
     }
 
@@ -630,6 +722,10 @@
     }
 
 
+    @media (width > 768px) {
+      .hero { min-height: calc(100svh - 96px); }
+    }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       :root { --space-xl: 48px; --space-2xl: 80px; }
@@ -640,17 +736,30 @@
         z-index: 200;
       }
       .nav-links { display: none; }
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
+      .hero { padding-top: 0; }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: calc(var(--hero-bottom-space) + var(--space-2xl));
+      }
+      .hero-content {
+        padding-top: clamp(56px, 24svh, 208px);
+      }
+      .hero-visual { justify-content: flex-start; }
+      .hero-card { padding: var(--space-sm); }
+      .hero-stat { padding-inline: var(--space-xs); }
       .about-grid { grid-template-columns: 1fr; }
       .casos-grid { grid-template-columns: 1fr; }
       .contacto-inner { grid-template-columns: 1fr; }
       .casos-header { flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
       .caso-card { z-index: 0; }
+      .caso-meta { flex-direction: column; align-items: flex-start; }
+      .caso-meta .caso-nda-badge { order: -1; margin-inline-start: 0; }
       .social-links-grid { grid-template-columns: 1fr; }
-      .cv-section-inner { flex-direction: column; align-items: flex-start; }
+      .recommendations-grid { grid-template-columns: minmax(0, 1fr); }
+      .cv-section-inner { flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
     }
   </style>
+  <script src="portfolio-nav.js" defer></script>
 </head>
 <body>
 
@@ -658,12 +767,13 @@
 
   <!-- NAV -->
   <nav aria-label="Navegación principal" data-i18n-aria-label="aria-main-nav">
-    <a href="#" class="nav-logo" aria-label="Adrivette — inicio" data-i18n-aria-label="aria-home">
+    <a href="#" class="nav-logo" aria-label="Adrivette, inicio" data-i18n-aria-label="aria-home">
       <img src="assets/logo-adrivette.svg" alt="Adrivette" height="32" />
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="#sobre-mi" data-i18n="nav-about">Sobre mí</a></li>
       <li><a href="#casos" data-i18n="nav-work">Proyectos</a></li>
+      <li><a href="#sobre-mi" data-i18n="nav-about">Sobre mí</a></li>
+      <li id="nav-recommendations" hidden><a href="#recomendaciones" data-i18n="recommendations-label">Recomendaciones</a></li>
       <li><a href="#contacto" data-i18n="nav-contact">Hablemos</a></li>
       <li><a href="#cv" class="nav-cta" data-i18n="nav-cv">CV</a></li>
     </ul>
@@ -677,6 +787,7 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-color-trail" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hero-inner">
           <div class="hero-content">
@@ -687,11 +798,11 @@
               <span id="hero-static" data-i18n="hero-static">Diseño que convierte la complejidad en</span> <em id="rotating-text" class="hero-rotating">claridad</em>
             </h1>
             <p class="hero-desc" data-i18n="hero-desc">
-              Soy Adriana, Product Designer &amp; Design Ops con 10 años de experiencia en tecnología. Diseño soluciones que optimizan procesos y generan impacto real en las personas.
+              Diseño aplicaciones, plataformas y sistemas que simplifican tareas del día a día. Para saber qué mejorar, primero observo y después propongo.
             </p>
             <div class="hero-actions">
               <a href="#casos" class="btn-primary" data-i18n="hero-cta">Ver proyectos</a>
-              <a id="cv-download" href="assets/CV-Adrivette-ES-2026.pdf" class="btn-secondary" download>
+              <a id="cv-download" href="assets/CV-Adrivette-ES-2026.pdf?v=20261203" class="btn-secondary" download>
                 <span data-i18n="cv-btn">Descargar CV</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 10.5L4.5 7M8 10.5L11.5 7M8 10.5V2.5M3 13.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -699,7 +810,7 @@
               </a>
             </div>
           </div>
-          <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual">
             <div class="hero-card">
               <div class="hero-card-name">Adriana Romero</div>
               <div class="hero-card-role">Product Designer</div>
@@ -709,68 +820,16 @@
                   <div class="hero-stat-label" data-i18n="stat-years">Años de experiencia</div>
                 </div>
                 <div class="hero-stat">
-                  <div class="hero-stat-value">4</div>
-                  <div class="hero-stat-label" data-i18n="stat-companies">Empresas</div>
-                </div>
-                <div class="hero-stat">
-                  <div class="hero-stat-value">DS</div>
-                  <div class="hero-stat-label">Design Ops</div>
-                </div>
-                <div class="hero-stat">
-                  <div class="hero-stat-value">IA</div>
-                  <div class="hero-stat-label" data-i18n="stat-ai-tools">Herramientas avanzadas</div>
+                  <div class="hero-stat-value">8</div>
+                  <div class="hero-stat-label" data-i18n="stat-countries">Países · LATAM y EE. UU.</div>
                 </div>
               </div>
-              <div class="hero-tags">
-                <span class="tag">UX Research</span>
-                <span class="tag">UI Design</span>
-                <span class="tag">Figma</span>
-                <span class="tag">Design Systems</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOBRE MÍ -->
-    <section id="sobre-mi" aria-labelledby="sobre-title">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-text anim">
-            <p class="section-label" aria-hidden="true" data-i18n="about-label">Sobre mí</p>
-            <h2 id="sobre-title" class="section-title" data-i18n="about-title">Energética, curiosa y centrada en el usuario</h2>
-            <p data-i18n="about-p1">Con 10 años de experiencia en tecnología, me especializo en diseñar soluciones que optimizan procesos y mejoran la experiencia del usuario. He trabajado en <strong>fintech (albo)</strong>, <strong>plataformas financieras (Accenture)</strong>, <strong>consultoría de producto (Bambú Mobile)</strong> y <strong>logística de última milla (Mercado Libre)</strong>.</p>
-            <p data-i18n="about-p2">En albo fui la primera Product Designer del equipo: establecí estándares de diseño, cofundé el equipo de Design Ops y reduje el tiempo de creación de pantallas un 25% con un Design System. En Mercado Libre aprendí que cuando el usuario está bajo presión, la escaneabilidad y los fallbacks no son nice-to-have — son el diseño.</p>
-            <p data-i18n="about-p3">Además, integro <strong>herramientas de IA en mi flujo de trabajo</strong>: desde síntesis de research hasta generación de propuestas y edición directa en Figma con Claude Code.</p>
-          </div>
-          <div>
-            <p class="section-label" aria-hidden="true" data-i18n="skills-label">Habilidades</p>
-            <div class="skills-list anim" role="list">
-              <div class="skill-item" role="listitem">
-                <span class="skill-name">Product Design &amp; UX Research</span>
-                <span class="skill-badge">Senior</span>
-              </div>
-              <div class="skill-item" role="listitem">
-                <span class="skill-name">Design Ops &amp; Design Systems</span>
-                <span class="skill-badge" data-i18n="skill-specialty">Especialidad</span>
-              </div>
-              <div class="skill-item" role="listitem">
-                <span class="skill-name">Design Sprint &amp; User Centered Design</span>
-                <span class="skill-badge">Senior</span>
-              </div>
-              <div class="skill-item" role="listitem">
-                <span class="skill-name" data-i18n="skill-pressure">Diseño para alta presión</span>
-                <span class="skill-badge" data-i18n="skill-specialty">Especialidad</span>
-              </div>
-              <div class="skill-item" role="listitem">
-                <span class="skill-name" data-i18n="skill-ai">IA aplicada al diseño</span>
-                <span class="skill-badge cyan" data-i18n="skill-advanced">Avanzado</span>
-              </div>
-              <div class="skill-item" role="listitem">
-                <span class="skill-name" data-i18n="skill-figma">Figma &amp; Prototipado</span>
-                <span class="skill-badge">Senior</span>
-              </div>
+              <ul class="hero-tags" role="list">
+                <li class="tag">Fintech</li>
+                <li class="tag" data-i18n="hero-logistics">Logística</li>
+                <li class="tag" data-i18n="hero-multiplatform">Multiplataforma</li>
+              </ul>
+              <p class="hero-card-approach" data-i18n="hero-approach">Investigo cómo se usa cada producto para adaptar mi enfoque a su contexto.</p>
             </div>
           </div>
         </div>
@@ -788,16 +847,15 @@
         </div>
         <div class="casos-grid">
 
-          <!-- Espacios -->
           <a href="espacios.html" class="caso-card anim" aria-labelledby="caso-espacios">
             <div class="caso-empresa">albo <span class="caso-year">· 2020</span></div>
             <h3 id="caso-espacios" class="caso-titulo">Espacios</h3>
-            <p class="caso-desc" data-i18n="card-spaces-desc">La primera herramienta de ahorro por metas de albo. Diseñada desde un insight cultural: los mexicanos no ahorran en abstracto — ahorran cuando tienen una meta concreta que recordar.</p>
+            <p class="caso-desc" data-i18n="card-spaces-desc">Diseñé una función para que las personas pudieran apartar dinero para metas concretas. Se crearon cerca de 1,000 espacios el primer día.</p>
             <div class="caso-footer">
               <div class="caso-tags">
-                <span class="tag">Fintech</span>
-                <span class="tag">Mobile · iOS &amp; Android</span>
-                <span class="tag">UX Research</span>
+                <span class="tag" data-i18n="tag-goal-savings">Ahorro por metas</span>
+                <span class="tag" data-i18n="tag-user-research">Investigación de usuarios</span>
+                <span class="tag" data-i18n="tag-early-adoption">Adopción inicial</span>
               </div>
               <div class="caso-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -807,42 +865,15 @@
             </div>
           </a>
 
-          <!-- Mercado Libre - NDA -->
-          <a href="mercado-libre.html" class="caso-card nda anim" aria-labelledby="caso-meli" aria-describedby="caso-meli-nda">
-            <div id="caso-meli-nda" class="caso-nda-badge">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <rect x="2" y="5" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M4 5V3.5a2 2 0 1 1 4 0V5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-              <span data-i18n="card-confidential">Confidencial — Proceso y aprendizajes</span>
-            </div>
-            <div class="caso-empresa">Mercado Libre <span class="caso-year">· 2026</span></div>
-            <h3 id="caso-meli" class="caso-titulo">Inbound &amp; Sorting</h3>
-            <p class="caso-desc" data-i18n="card-meli-desc">Rediseño de la herramienta handheld que usan los reps para clasificar paquetes al llegar al service center. El objetivo: identificar en segundos si un paquete era normal, voluminoso o tenía una anomalía.</p>
-            <div class="caso-footer">
-              <div class="caso-tags">
-                <span class="tag" data-i18n="tag-logistics">Logística</span>
-                <span class="tag">Handheld</span>
-                <span class="tag" data-i18n="tag-contextual">Research contextual</span>
-              </div>
-              <div class="caso-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-
-          <!-- UI KIT -->
           <a href="ui-kit.html" class="caso-card anim" aria-labelledby="caso-uikit">
             <div class="caso-empresa">albo <span class="caso-year">· 2021</span></div>
             <h3 id="caso-uikit" class="caso-titulo">UI Kit &amp; Design System</h3>
-            <p class="caso-desc" data-i18n="card-uikit-desc">Guía de componentes para mejorar la comunicación entre diseño y desarrollo, y acelerar la construcción de producto sin sacrificar consistencia.</p>
+            <p class="caso-desc" data-i18n="card-uikit-desc">Documenté los componentes del sistema y trabajé con Frontend para consolidar la biblioteca de albo. En ejercicios con el equipo, el tiempo de diseño de pantallas nuevas se redujo 25%.</p>
             <div class="caso-footer">
               <div class="caso-tags">
                 <span class="tag">Design Systems</span>
                 <span class="tag">Design Ops</span>
-                <span class="tag">Atomic Design</span>
+                <span class="tag" data-i18n="tag-semantic-tokens">Tokens semánticos</span>
               </div>
               <div class="caso-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -852,16 +883,20 @@
             </div>
           </a>
 
-          <!-- Accenture -->
-          <a href="accenture.html" class="caso-card anim" aria-labelledby="caso-accenture">
-            <div class="caso-empresa">Accenture <span class="caso-year">· 2019</span></div>
-            <h3 id="caso-accenture" class="caso-titulo" data-i18n="card-accenture-title">Plataforma financiera</h3>
-            <p class="caso-desc" data-i18n="card-accenture-desc">Rediseño del onboarding de cuenta nómina: el research de campo reveló que el producto estaba construido para el usuario equivocado. Proceso completo rediseñado desde cero.</p>
+          <a href="mercado-libre.html" class="caso-card nda anim" aria-labelledby="caso-meli" aria-describedby="caso-meli-nda">
+            <div class="caso-meta">
+              <div class="caso-empresa">Mercado Libre <span class="caso-year">· 2026</span></div>
+              <div id="caso-meli-nda" class="caso-nda-badge">
+                <span data-i18n="card-confidential">Proceso y aprendizajes</span>
+              </div>
+            </div>
+            <h3 id="caso-meli" class="caso-titulo">Inbound &amp; Sorting</h3>
+            <p class="caso-desc" data-i18n="card-meli-desc">Rediseñé una herramienta de clasificación para que los equipos de operación pudieran identificar qué hacer con cada paquete en segundos.</p>
             <div class="caso-footer">
               <div class="caso-tags">
-                <span class="tag">Fintech</span>
-                <span class="tag" data-i18n="tag-ia">Arquitectura de información</span>
-                <span class="tag">B2B</span>
+                <span class="tag" data-i18n="tag-sorting">Clasificación de paquetes</span>
+                <span class="tag" data-i18n="tag-contextual">Investigación en campo</span>
+                <span class="tag" data-i18n="tag-hierarchy">Jerarquía visual</span>
               </div>
               <div class="caso-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -871,6 +906,138 @@
             </div>
           </a>
 
+          <a href="accenture.html" class="caso-card anim" aria-labelledby="caso-accenture">
+            <div class="caso-empresa">Accenture <span class="caso-year">· 2019</span></div>
+            <h3 id="caso-accenture" class="caso-titulo" data-i18n="card-accenture-title">Apertura de cuentas de nómina</h3>
+            <p class="caso-desc" data-i18n="card-accenture-desc">La investigación en campo mostró que los asesores guiaban la apertura de cuentas. Con ese hallazgo, pasamos de un flujo de autoservicio a uno asistido.</p>
+            <div class="caso-footer">
+              <div class="caso-tags">
+                <span class="tag" data-i18n="tag-field-validation">Validación en campo</span>
+                <span class="tag" data-i18n="tag-flows">Flujos</span>
+                <span class="tag" data-i18n="tag-accessibility">Accesibilidad</span>
+              </div>
+              <div class="caso-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <a href="mozzo.html" class="caso-card anim" aria-labelledby="caso-mozzo">
+            <div class="caso-empresa">Mozzo <span class="caso-year">· 2026</span></div>
+            <h3 id="caso-mozzo" class="caso-titulo" data-i18n="card-mozzo-title">Arquitectura del POS y Nueva orden</h3>
+            <p class="caso-desc" data-i18n="card-mozzo-desc">Mapeé el punto de venta y usé datos de uso para rediseñar el Inicio. En la propuesta, el personal puede empezar una orden desde el catálogo sin abrir otro módulo.</p>
+            <div class="caso-footer">
+              <div class="caso-tags">
+                <span class="tag" data-i18n="tag-mozzo-analytics">Analítica de producto</span>
+                <span class="tag" data-i18n="tag-ia">Arquitectura de información</span>
+                <span class="tag" data-i18n="tag-mozzo-prototype">Prototipado</span>
+              </div>
+              <div class="caso-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text anim">
+            <p class="section-label" aria-hidden="true" data-i18n="about-label">Sobre mí</p>
+            <h2 id="sobre-title" class="section-title" data-i18n="about-title">Energética, curiosa y centrada en el usuario</h2>
+            <p data-i18n-html="about-p1"><strong>De UI a UX.</strong> Empecé diseñando interfaces. Entender cómo se usaban me llevó a conectar las necesidades de las personas con los objetivos del producto y a diseñar de principio a fin.</p>
+            <p data-i18n-html="about-p2"><strong>Con IA, el objetivo va primero.</strong> La uso para explorar y prototipar más rápido. Verifico los hallazgos con sus fuentes y compruebo que la propuesta resuelva el problema original.</p>
+            <p data-i18n-html="about-p3"><strong>Mi equipo es mi superpoder.</strong> Sumo distintas miradas desde el inicio y documento los acuerdos en el handoff para que la experiencia se implemente como la pensamos.</p>
+          </div>
+          <div>
+            <h3 id="skills-label" class="section-label skills-title" data-i18n="skills-label">Habilidades</h3>
+            <div class="skills-groups anim">
+              <div class="skills-group">
+                <h4 class="skills-group-title" data-i18n="skills-group-research">Investigación y validación</h4>
+                <ul class="skills-list" role="list">
+                  <li class="skill-item" data-i18n="skill-research">Investigación de usuarios</li>
+                  <li class="skill-item" data-i18n="skill-prototyping">Prototipado y pruebas de usabilidad</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <h4 class="skills-group-title" data-i18n="skills-group-experience">Diseño de experiencia</h4>
+                <ul class="skills-list" role="list">
+                  <li class="skill-item" data-i18n="skill-architecture">Arquitectura de información</li>
+                  <li class="skill-item" data-i18n="skill-interaction">Diseño de interacción</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <h4 class="skills-group-title" data-i18n="skills-group-systems">Sistemas y detalle</h4>
+                <ul class="skills-list" role="list">
+                  <li class="skill-item" data-i18n="skill-systems">Design Systems y Design Ops</li>
+                  <li class="skill-item" data-i18n="skill-craft">Craft</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMENDACIONES -->
+    <section id="recomendaciones" aria-labelledby="recommendations-title" hidden>
+      <div class="container">
+        <p class="section-label" aria-hidden="true" data-i18n="recommendations-label">Recomendaciones</p>
+        <h2 id="recommendations-title" class="section-title" data-i18n="recommendations-title">Lo que dicen mis colegas</h2>
+        <div class="recommendations-grid">
+          <article class="recommendation-card">
+            <h3 data-i18n="recommendations-customer">Enfoque en el cliente</h3>
+            <figure>
+              <blockquote>
+                <p data-i18n="recommendations-customer-quote">Adrivette es una diseñadora eficiente y rápida que siempre piensa en el cliente. Sus aportes y su dedicación a la experiencia del cliente son insuperables.</p>
+              </blockquote>
+              <figcaption class="recommendation-credit">
+                <img class="recommendation-avatar" src="assets/roberto-vallin.jpg" width="44" height="44" alt="" loading="lazy" />
+                <div>
+                  <strong data-i18n="recommendations-customer-author">Roberto Vallin</strong>
+                  <span class="recommendation-source" data-i18n="recommendations-customer-source">Product Manager · albo</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article class="recommendation-card">
+            <h3 data-i18n="recommendations-initiative">Iniciativa en diseño</h3>
+            <figure>
+              <blockquote>
+                <p data-i18n="recommendations-initiative-quote">Busca organizar al equipo, mantener la cooperación, tomar la iniciativa sobre proyectos muy importantes que son responsabilidad de todos como el sistema de diseño o la documentación de proyectos.</p>
+              </blockquote>
+              <figcaption class="recommendation-credit">
+                <img class="recommendation-avatar" src="assets/sarah-gonzalez.jpg" width="44" height="44" alt="" loading="lazy" />
+                <div>
+                  <strong data-i18n="recommendations-initiative-author">Sarah González</strong>
+                  <span class="recommendation-source" data-i18n="recommendations-initiative-source">Head of Customer Experience · albo</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article class="recommendation-card">
+            <h3 data-i18n="recommendations-delivery">Colaboración y enfoque</h3>
+            <figure>
+              <blockquote>
+                <p data-i18n="recommendations-delivery-quote">Adri trabaja muy bien en equipo. Es fácil colaborar con ella, trabaja rápido y mantiene el foco.</p>
+              </blockquote>
+              <figcaption class="recommendation-credit">
+                <img class="recommendation-avatar" src="assets/paulo-monteiro.jpg" width="44" height="44" alt="" loading="lazy" />
+                <div>
+                  <strong data-i18n="recommendations-delivery-author">Paulo Monteiro</strong>
+                  <span class="recommendation-source" data-i18n="recommendations-delivery-source">Senior Product Designer · Mercado Livre</span>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
         </div>
       </div>
     </section>
@@ -920,10 +1087,9 @@
         <div>
           <p class="section-label" aria-hidden="true" data-i18n="cv-label">Currículum</p>
           <h2 id="cv-title" class="section-title" data-i18n="cv-title-h2">Descarga mi CV</h2>
-          <p class="section-subtitle" data-i18n="cv-desc">Versión actualizada con mis proyectos más recientes y experiencia en IA aplicada al diseño.</p>
         </div>
         <div class="cv-btns">
-          <a id="cv-download-2" href="assets/CV-Adrivette-ES-2026.pdf" class="btn-primary" download>
+          <a id="cv-download-2" href="assets/CV-Adrivette-ES-2026.pdf?v=20261203" class="btn-primary" download>
             <span data-i18n="cv-btn">Descargar CV</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 10.5L4.5 7M8 10.5L11.5 7M8 10.5V2.5M3 13.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -947,7 +1113,7 @@
       es: {
         'page-title': 'Adrivette | Diseño de producto',
         'aria-main-nav': 'Navegación principal',
-        'aria-home': 'Adrivette — inicio',
+        'aria-home': 'Adrivette, inicio',
         'aria-language': 'Seleccionar idioma',
         'aria-social': 'Redes sociales',
         'aria-page-top': 'Adrivette, inicio de página',
@@ -957,49 +1123,80 @@
         'nav-contact': 'Hablemos',
         'hero-available': 'Disponible para nuevas oportunidades',
         'hero-static': 'Diseño que convierte la complejidad en',
-        'hero-desc': 'Soy Adriana, Product Designer con experiencia en fintech, logística de última milla y bienestar corporativo. Creo experiencias que funcionan en el mundo real.',
+        'hero-desc': "Diseño aplicaciones, plataformas y sistemas que simplifican tareas del día a día. Para saber qué mejorar, primero observo y después propongo.",
         'hero-cta': 'Ver proyectos',
         'cv-btn': 'Descargar CV',
         'cv-file': 'CV-Adrivette-ES-2026.pdf',
         'stat-years': 'Años de experiencia',
-        'stat-companies': 'Empresas',
-        'stat-ai-tools': 'Herramientas avanzadas',
+        'hero-logistics': "Logística",
+        'hero-multiplatform': "Multiplataforma",
+        'stat-countries': "Países · LATAM y EE. UU.",
+        'hero-approach': "Investigo cómo se usa cada producto para adaptar mi enfoque a su contexto.",
         'about-label': 'Sobre mí',
-        'about-title': 'Energética, curiosa y centrada en el usuario',
-        'about-p1': 'Soy Product Designer con experiencia en productos a gran escala. He trabajado en <strong>fintech (albo)</strong>, <strong>bienestar corporativo (Bambú Mobile)</strong> y <strong>logística de última milla (Mercado Libre)</strong>, lo que me ha dado una perspectiva muy amplia sobre cómo diseñar para contextos y usuarios radicalmente distintos.',
-        'about-p2': 'En Mercado Libre aprendí algo que cambió mi forma de diseñar: cuando el usuario está bajo presión, cada decisión de diseño tiene que ganarse su lugar. La escaneabilidad, la jerarquía y los fallbacks no son nice-to-have — son el diseño.',
-        'about-p3': 'Además, integro <strong>herramientas de IA en mi flujo de trabajo</strong>: desde síntesis de research hasta generación de propuestas y edición directa en Figma con Claude Code.',
+        'about-title': "Energética, curiosa y centrada en el usuario",
+        'about-p1-html': "<strong>De UI a UX.</strong> Empecé diseñando interfaces. Entender cómo se usaban me llevó a conectar las necesidades de las personas con los objetivos del producto y a diseñar de principio a fin.",
+        'about-p2-html': "<strong>Con IA, el objetivo va primero.</strong> La uso para explorar y prototipar más rápido. Verifico los hallazgos con sus fuentes y compruebo que la propuesta resuelva el problema original.",
+        'about-p3-html': "<strong>Mi equipo es mi superpoder.</strong> Sumo distintas miradas desde el inicio y documento los acuerdos en el handoff para que la experiencia se implemente como la pensamos.",
         'skills-label': 'Habilidades',
-        'skill-specialty': 'Especialidad',
-        'skill-pressure': 'Diseño para alta presión',
-        'skill-ai': 'IA aplicada al diseño',
-        'skill-advanced': 'Avanzado',
-        'skill-figma': 'Figma y prototipado',
+        'skills-group-research': "Investigación y validación",
+        'skills-group-experience': "Diseño de experiencia",
+        'skills-group-systems': "Sistemas y detalle",
+        'skill-research': "Investigación de usuarios",
+        'skill-architecture': "Arquitectura de información",
+        'skill-interaction': "Diseño de interacción",
+        'skill-prototyping': "Prototipado y pruebas de usabilidad",
+        'skill-systems': "Design Systems y Design Ops",
+        'skill-craft': "Craft",
         'work-label': 'Proyectos',
         'work-title': 'Casos de estudio',
-        'card-confidential': 'Confidencial — Proceso y aprendizajes',
-        'card-meli-desc': 'Rediseño de la herramienta handheld que usan los reps para clasificar paquetes al llegar al service center. El objetivo: identificar en segundos si un paquete era normal, voluminoso o tenía una anomalía.',
-        'tag-logistics': 'Logística',
-        'tag-contextual': 'Research contextual',
-        'card-uikit-desc': 'Guía de componentes para mejorar la comunicación entre diseño y desarrollo, y acelerar la construcción de producto sin sacrificar consistencia.',
-        'card-spaces-desc': 'La primera herramienta de ahorro por metas de albo. Diseñada desde un insight cultural: los mexicanos no ahorran en abstracto — ahorran cuando tienen una meta concreta que recordar.',
-        'card-accenture-title': 'Plataforma financiera',
-        'card-accenture-desc': 'Rediseño del onboarding de cuenta nómina: el research de campo reveló que el producto estaba construido para el usuario equivocado. Proceso completo rediseñado desde cero.',
-        'tag-ia': 'Arquitectura de información',
+        'card-confidential': "Proceso y aprendizajes",
+        'card-meli-desc': "Rediseñé una herramienta de clasificación para que los equipos de operación pudieran identificar qué hacer con cada paquete en segundos.",
+        'tag-sorting': "Clasificación de paquetes",
+        'tag-contextual': "Investigación en campo",
+        'tag-accessibility': "Accesibilidad",
+        'card-uikit-desc': "Documenté los componentes del sistema y trabajé con Frontend para consolidar la biblioteca de albo. En ejercicios con el equipo, el tiempo de diseño de pantallas nuevas se redujo 25%.",
+        'card-spaces-desc': "Diseñé una función para que las personas pudieran apartar dinero para metas concretas. Se crearon cerca de 1,000 espacios el primer día.",
+        'card-accenture-title': "Apertura de cuentas de nómina",
+        'card-accenture-desc': "La investigación en campo mostró que los asesores guiaban la apertura de cuentas. Con ese hallazgo, pasamos de un flujo de autoservicio a uno asistido.",
+        'tag-ia': "Arquitectura de información",
         'contact-label': 'Contacto',
         'contact-title': '¿Hablamos?',
         'contact-desc': 'Estoy disponible para nuevas oportunidades, proyectos freelance y colaboraciones. Si crees que podemos hacer algo bueno juntos, escríbeme.',
         'nav-cv': 'CV',
+        'recommendations-label': "Recomendaciones",
+        'recommendations-title': "Lo que dicen mis colegas",
+        'recommendations-customer': "Enfoque en el cliente",
+        'recommendations-customer-quote': "Adrivette es una diseñadora eficiente y rápida que siempre piensa en el cliente. Sus aportes y su dedicación a la experiencia del cliente son insuperables.",
+        'recommendations-customer-author': "Roberto Vallin",
+        'recommendations-customer-source': "Product Manager · albo",
+        'recommendations-initiative': "Iniciativa en diseño",
+        'recommendations-initiative-quote': "Busca organizar al equipo, mantener la cooperación, tomar la iniciativa sobre proyectos muy importantes que son responsabilidad de todos como el sistema de diseño o la documentación de proyectos.",
+        'recommendations-initiative-author': "Sarah González",
+        'recommendations-initiative-source': "Head of Customer Experience · albo",
+        'recommendations-delivery': "Colaboración y enfoque",
+        'recommendations-delivery-quote': "Adri trabaja muy bien en equipo. Es fácil colaborar con ella, trabaja rápido y mantiene el foco.",
+        'recommendations-delivery-author': "Paulo Monteiro",
+        'recommendations-delivery-source': "Senior Product Designer · Mercado Livre",
         'cv-label': 'Currículum',
         'cv-title-h2': 'Descarga mi CV',
         'cv-title': 'Descarga mi CV',
-        'cv-desc': 'Versión actualizada con mis proyectos más recientes y experiencia en IA aplicada al diseño.',
         'footer-designed': 'Diseñado con ❤️ por',
+        'card-mozzo-title': "Arquitectura del POS y Nueva orden",
+        'card-mozzo-desc': "Mapeé el punto de venta y usé datos de uso para rediseñar el Inicio. En la propuesta, el personal puede empezar una orden desde el catálogo sin abrir otro módulo.",
+        'tag-mozzo-analytics': "Analítica de producto",
+        'tag-mozzo-prototype': "Prototipado",
+        'tag-hierarchy': "Jerarquía visual",
+        'tag-user-research': "Investigación de usuarios",
+        'tag-early-adoption': "Adopción inicial",
+        'tag-field-validation': "Validación en campo",
+        'tag-goal-savings': "Ahorro por metas",
+        'tag-semantic-tokens': "Tokens semánticos",
+        'tag-flows': "Flujos",
       },
       en: {
         'page-title': 'Adrivette | Product Design',
         'aria-main-nav': 'Main navigation',
-        'aria-home': 'Adrivette — home',
+        'aria-home': 'Adrivette, home',
         'aria-language': 'Select language',
         'aria-social': 'Social links',
         'aria-page-top': 'Adrivette, back to top',
@@ -1009,44 +1206,75 @@
         'nav-contact': "Let's talk",
         'hero-available': 'Available for new opportunities',
         'hero-static': 'Design that turns complexity into',
-        'hero-desc': "I'm Adriana, a Product Designer & Design Ops with 10 years of experience in tech. I design solutions that optimize processes and create real impact for people.",
+        'hero-desc': "I design apps, platforms, and systems that simplify everyday tasks. To understand what to improve, I observe first, then propose changes.",
         'hero-cta': 'View projects',
         'cv-btn': 'Download CV',
         'cv-file': 'CV-Adrivette-EN-2026.pdf',
         'stat-years': 'Years of experience',
-        'stat-companies': 'Companies',
-        'stat-ai-tools': 'Advanced tools',
+        'hero-logistics': "Logistics",
+        'hero-multiplatform': "Cross-platform",
+        'stat-countries': "Countries · LATAM and the US",
+        'hero-approach': "I research how people use each product and adapt my approach to their context.",
         'about-label': 'About me',
-        'about-title': 'Energetic, curious, and user-centered',
-        'about-p1': "With 10 years in tech, I specialize in designing solutions that optimize processes and improve user experience. I've worked in <strong>fintech (albo)</strong>, <strong>financial platforms (Accenture)</strong>, <strong>product consulting (Bambú Mobile)</strong>, and <strong>last-mile logistics (Mercado Libre)</strong>.",
-        'about-p2': "At albo I was the first Product Designer on the team: I set design standards, co-founded the Design Ops team, and reduced screen creation time by 25% with a Design System. At Mercado Libre I learned that when users are under pressure, scannability and fallbacks aren't nice-to-have — they are the design.",
-        'about-p3': 'I also integrate <strong>AI tools into my workflow</strong>: from research synthesis to design proposals and direct Figma editing with Claude Code.',
+        'about-title': "Energetic, curious, and focused on people",
+        'about-p1-html': "<strong>From UI to UX.</strong> I started out designing interfaces. Understanding how people used them led me to connect user needs with product goals and design from start to finish.",
+        'about-p2-html': "<strong>With AI, the goal comes first.</strong> I use it to explore and prototype faster. I verify findings against their sources and check that the proposal solves the original problem.",
+        'about-p3-html': "<strong>My team is my superpower.</strong> I bring different perspectives in early and document what we agreed on in the handoff so the experience can be built as intended.",
         'skills-label': 'Skills',
-        'skill-specialty': 'Specialty',
-        'skill-pressure': 'Design for high-pressure contexts',
-        'skill-ai': 'AI applied to design',
-        'skill-advanced': 'Advanced',
-        'skill-figma': 'Figma & Prototyping',
+        'skills-group-research': "Research and validation",
+        'skills-group-experience': "Experience design",
+        'skills-group-systems': "Systems and craft",
+        'skill-research': "User Research",
+        'skill-architecture': "Information Architecture",
+        'skill-interaction': "Interaction Design",
+        'skill-prototyping': "Prototyping and Usability Testing",
+        'skill-systems': "Design Systems and Design Ops",
+        'skill-craft': "Craft",
         'work-label': 'Work',
         'work-title': 'Case studies',
-        'card-confidential': 'Confidential — Process and learnings',
-        'card-meli-desc': 'Redesign of the handheld tool used by reps to sort packages as they arrive at the service center. The goal: identify in seconds whether a package was standard, oversized, or had an anomaly.',
-        'tag-logistics': 'Logistics',
-        'tag-contextual': 'Contextual research',
-        'card-uikit-desc': 'A component library that improved communication between design and development and accelerated product delivery without sacrificing consistency.',
-        'card-spaces-desc': "albo's first goal-based savings tool. Designed around a cultural insight: people in Mexico do not save in the abstract — they save when they have a concrete goal to remember.",
-        'card-accenture-title': 'Financial platform',
-        'card-accenture-desc': 'Redesign of a payroll-account onboarding flow: field research revealed the product had been built for the wrong user. The complete process was redesigned from the ground up.',
-        'tag-ia': 'Information architecture',
+        'card-confidential': "Process and lessons learned",
+        'card-meli-desc': "I redesigned a sorting tool so operations teams could identify what to do with each package in seconds.",
+        'tag-sorting': "Package sorting",
+        'tag-contextual': "Field research",
+        'tag-accessibility': "Accessibility",
+        'card-uikit-desc': "I documented the components and worked with Frontend to consolidate albo’s library. In team exercises, designers took 25% less time to create new screens.",
+        'card-spaces-desc': "I designed a feature that let people set money aside for specific goals. Around 1,000 spaces were created on launch day.",
+        'card-accenture-title': "Payroll account opening",
+        'card-accenture-desc': "Field research showed that advisors guided customers through opening a payroll account. That finding led us to redesign the self-service flow around an advisor-led process.",
+        'tag-ia': "Information architecture",
         'contact-label': 'Contact',
         'contact-title': "Let's talk",
         'contact-desc': "I'm available for new opportunities, freelance projects, and collaborations. If you think we can build something great together, reach out.",
         'nav-cv': 'CV',
+        'recommendations-label': "Recommendations",
+        'recommendations-title': "What my colleagues say",
+        'recommendations-customer': "Customer focus",
+        'recommendations-customer-quote': "Adrivette is an efficient and fast designer who is always thinking about the customer. Her insights and dedication regarding the customer's experience are second to none.",
+        'recommendations-customer-author': "Roberto Vallin",
+        'recommendations-customer-source': "Product Manager · albo",
+        'recommendations-initiative': "Design initiative",
+        'recommendations-initiative-quote': "She helps organize the team, keeps people working together, and takes the initiative on important projects we all own, like the design system and project documentation.",
+        'recommendations-initiative-author': "Sarah González",
+        'recommendations-initiative-source': "Head of Customer Experience · albo",
+        'recommendations-delivery': "Collaboration and focus",
+        'recommendations-delivery-quote': "Adri works well in a team. She’s easy to collaborate with, works quickly, and stays focused.",
+        'recommendations-delivery-author': "Paulo Monteiro",
+        'recommendations-delivery-source': "Senior Product Designer · Mercado Livre",
         'cv-label': 'Résumé',
         'cv-title-h2': 'Download my CV',
         'cv-title': 'Download my CV',
-        'cv-desc': 'Updated with my latest projects and experience with AI-powered design tools.',
         'footer-designed': 'Designed with ❤️ by',
+        'card-mozzo-title': "POS architecture and New order",
+        'card-mozzo-desc': "I mapped the point-of-sale system and used product data to redesign Home. In the proposal, staff can start an order from the catalog without opening another module.",
+        'tag-mozzo-analytics': "Product analytics",
+        'tag-mozzo-prototype': "Prototyping",
+        'tag-hierarchy': "Visual hierarchy",
+        'tag-user-research': "User research",
+        'tag-early-adoption': "Early adoption",
+        'tag-field-validation': "Field validation",
+        'tag-goal-savings': "Goal-based savings",
+        'tag-semantic-tokens': "Semantic tokens",
+        'tag-flows': "Flows",
       }
     };
 
@@ -1095,17 +1323,12 @@
         if (t[key]) el.setAttribute('aria-label', t[key]);
       });
 
-      // Párrafos con HTML interno
-      ['about-p1','about-p2','about-p3'].forEach(key => {
-        const el = document.querySelector(`[data-i18n="${key}"]`);
-        if (el && t[key]) el.innerHTML = t[key];
-      });
-
       // CV links
       const cvFile = t['cv-file'];
-      document.getElementById('cv-download').href = 'assets/' + cvFile;
+      const cvHref = 'assets/' + cvFile + '?v=20261203';
+      document.getElementById('cv-download').href = cvHref;
       document.getElementById('cv-download').download = cvFile;
-      document.getElementById('cv-download-2').href = 'assets/' + cvFile;
+      document.getElementById('cv-download-2').href = cvHref;
       document.getElementById('cv-download-2').download = cvFile;
 
       // Botones switch
@@ -1124,6 +1347,121 @@
     // Aplicar idioma guardado al cargar
     setLang(localStorage.getItem('lang') || 'es');
 
+  </script>
+
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const canvas = hero.querySelector('.hero-color-trail');
+      const description = hero.querySelector('.hero-desc');
+      const brush = canvas.getContext('2d');
+      if (!brush) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const resolution = 4;
+      const spacing = 22;
+      const fadeTime = 1650;
+      const marks = [];
+      let cursor = null;
+      let lastMark = null;
+      let distance = 0;
+      let frame = 0;
+
+      function clear() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        marks.length = 0;
+        cursor = null;
+        lastMark = null;
+        brush.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function resize() {
+        clear();
+        canvas.width = Math.ceil(hero.clientWidth / resolution);
+        canvas.height = Math.ceil(hero.clientHeight / resolution);
+      }
+
+      function paint(point, radius, strength) {
+        const x = point.x / resolution;
+        const y = point.y / resolution;
+        const size = radius / resolution;
+        const gradient = brush.createRadialGradient(x, y, 0, x, y, size);
+        const mix = (1 - Math.cos(point.distance / 90)) / 2;
+        const channels = [244 - 141 * mix, 114 + 118 * mix, 182 + 67 * mix].map(Math.round).join(', ');
+        gradient.addColorStop(0, 'rgba(' + channels + ', ' + strength + ')');
+        gradient.addColorStop(0.35, 'rgba(' + channels + ', ' + strength * 0.55 + ')');
+        gradient.addColorStop(1, 'rgba(' + channels + ', 0)');
+        brush.fillStyle = gradient;
+        brush.fillRect(x - size, y - size, size * 2, size * 2);
+      }
+
+      function render(now) {
+        frame = 0;
+        brush.clearRect(0, 0, canvas.width, canvas.height);
+        while (marks.length && now - marks[0].time >= fadeTime) marks.shift();
+
+        brush.globalCompositeOperation = 'screen';
+        for (const mark of marks) {
+          const remaining = 1 - Math.max(0, now - mark.time) / fadeTime;
+          paint(mark, 108 + (1 - remaining) * 38, remaining * remaining * 0.21 * mark.strength);
+        }
+        if (cursor) paint(cursor, 132, 0.86 * cursor.strength);
+
+        if (marks.length) frame = requestAnimationFrame(render);
+      }
+
+      function leave() {
+        cursor = null;
+        lastMark = null;
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+
+      new ResizeObserver(resize).observe(hero);
+      reducedMotion.addEventListener('change', clear);
+      hero.addEventListener('pointerleave', leave);
+      hero.addEventListener('pointercancel', leave);
+      hero.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || reducedMotion.matches) return;
+        const bounds = canvas.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const y = event.clientY - bounds.top;
+        const time = performance.now();
+        const text = description.getBoundingClientRect();
+        const horizontalGap = Math.max(text.left - event.clientX, event.clientX - text.right, 0);
+        const verticalGap = Math.max(text.top - event.clientY, event.clientY - text.bottom, 0);
+        const proximity = Math.min(Math.hypot(horizontalGap, verticalGap) / 56, 1);
+        const strength = 0.1 + 0.9 * proximity * proximity * (3 - 2 * proximity);
+
+        if (!lastMark) {
+          lastMark = { x, y, time, distance, strength };
+          marks.push(lastMark);
+        }
+
+        const deltaX = x - lastMark.x;
+        const deltaY = y - lastMark.y;
+        const length = Math.hypot(deltaX, deltaY);
+        const markCount = Math.floor(length / spacing);
+        if (markCount > 0) {
+          const start = lastMark;
+          for (let index = 1; index <= markCount; index++) {
+            const offset = index * spacing;
+            lastMark = {
+              x: start.x + deltaX * offset / length,
+              y: start.y + deltaY * offset / length,
+              time,
+              distance: start.distance + offset,
+              strength: start.strength + (strength - start.strength) * offset / length
+            };
+            marks.push(lastMark);
+          }
+          distance = lastMark.distance;
+        }
+
+        cursor = { x, y, distance: distance + length - markCount * spacing, strength };
+        if (!frame) frame = requestAnimationFrame(render);
+      }, { passive: true });
+    })();
   </script>
 
   <script>

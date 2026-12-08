@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samba Smoothie — Caso de estudio · Adrivette</title>
+  <title>Samba Smoothie · Caso de estudio · Adrivette</title>
   <meta name="description" content="Caso de estudio: Samba Smoothie, plataforma de bienestar corporativo que conecta empresas con opciones de alimentación saludable y permite a los empleados pagar por nómina. Product Designer: Adriana Romero." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,102 +61,6 @@
       transition: top var(--transition);
     }
     .skip-link:focus { top: var(--space-sm); }
-
-    /* ===== NAV ===== */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: var(--space-sm) var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15,15,15,0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .nav-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      text-decoration: none;
-      transition: color var(--transition);
-    }
-    .nav-back:hover, .nav-back:focus-visible { color: var(--color-text); }
-    .nav-back svg { flex-shrink: 0; }
-    .nav-divider {
-      width: 1px;
-      height: 20px;
-      background: var(--color-border);
-    }
-    .nav-logo {
-      font-weight: 800;
-      font-size: 18px;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .nav-links {
-      display: flex;
-      gap: var(--space-lg);
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      transition: color var(--transition);
-    }
-    .nav-links a:hover,
-    .nav-links a:focus-visible { color: var(--color-text); }
-    .nav-cta {
-      background: var(--color-accent);
-      color: #0f0f0f !important;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: 100px;
-      font-weight: 700 !important;
-      transition: opacity var(--transition) !important;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-
-    /* ===== LANG SWITCH ===== */
-    .lang-switch {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--color-bg-tag);
-      border: 1px solid var(--color-border);
-      border-radius: 100px;
-      padding: 3px;
-    }
-    .lang-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: var(--font);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--color-text-muted);
-      padding: 4px 10px;
-      border-radius: 100px;
-      transition: background var(--transition), color var(--transition);
-    }
-    .lang-btn.active {
-      background: var(--color-accent);
-      color: #0f0f0f;
-    }
 
     /* ===== LAYOUT ===== */
     .container {
@@ -545,10 +449,6 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       :root { --space-xl: 48px; }
-      nav {
-        padding: var(--space-sm);
-      }
-      .nav-links { display: none; }
       .process-steps { grid-template-columns: 1fr; }
       .metrics-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -557,32 +457,28 @@
       .case-footer-section { flex-direction: column; align-items: flex-start; }
     }
   </style>
+  <link rel="stylesheet" href="portfolio-nav.css" />
 </head>
 <body>
 
   <a href="#main" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
 
   <!-- NAV -->
-  <nav aria-label="Navegación principal">
+  <nav class="project-site-header" aria-label="Navegación principal" data-i18n-aria-label="nav">
     <div class="nav-left">
-      <a href="index.html#casos" class="nav-back" aria-label="Volver a Proyectos">
+      <a href="index.html#casos" class="nav-back">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span data-i18n="nav-back">Proyectos</span>
+        <span class="nav-back-prefix" data-i18n="back-prefix">Volver a</span>
+        <span data-i18n="nav-work">Proyectos</span>
       </a>
       <div class="nav-divider" aria-hidden="true"></div>
-      <a href="index.html" class="nav-logo" aria-label="Adrivette — inicio">Adrivette</a>
+      <span class="nav-logo">Adrivette</span>
     </div>
-    <ul class="nav-links" role="list">
-      <li><a href="index.html#sobre-mi" data-i18n="nav-about">Sobre mí</a></li>
-      <li><a href="index.html#casos" data-i18n="nav-work">Proyectos</a></li>
-      <li><a href="index.html#contacto" data-i18n="nav-contact">Hablemos</a></li>
-      <li><a href="index.html#cv" class="nav-cta">CV</a></li>
-    </ul>
-    <div class="lang-switch" role="group" aria-label="Select language">
-      <button class="lang-btn active" id="btn-es" onclick="setLang('es')" aria-pressed="true">ES</button>
-      <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button>
+    <div class="lang-switch" role="group" aria-label="Seleccionar idioma" data-i18n-aria-label="language">
+      <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')" aria-pressed="true">🇲🇽 ES</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">🇺🇸 EN</button>
     </div>
   </nav>
 
@@ -602,7 +498,7 @@
           <span class="meta-chip" role="listitem">2020</span>
           <span class="meta-chip highlight" role="listitem">Product Designer</span>
         </div>
-        <a href="accenture.html" class="next-project-link" aria-label="Ver siguiente proyecto: Plataforma financiera Accenture">
+        <a href="accenture.html" class="next-project-link" aria-label="Ver siguiente proyecto: Apertura de cuentas de nómina Accenture">
           <span data-i18n="next-project">Ver siguiente proyecto</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -820,11 +716,11 @@
   <!-- FOOTER DEL CASO -->
   <div class="content-col">
     <div class="case-footer-section">
-      <a href="index.html#casos" class="back-link">
+      <a href="index.html" class="back-link">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span data-i18n="back-link">Volver al portfolio</span>
+        <span data-i18n="back-link">Regresar al inicio</span>
       </a>
       <span style="font-size:13px; color: var(--color-text-muted);">Adrivette &copy; 2026</span>
     </div>
@@ -833,7 +729,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p><span data-i18n="footer-designed">Diseñado con ❤️ por</span> <a href="index.html" aria-label="Adrivette — portfolio principal">Adrivette</a> · <span aria-hidden="true">2026</span></p>
+      <p><span data-i18n="footer-designed">Diseñado con ❤️ por</span> <a href="index.html" aria-label="Adrivette, portfolio principal">Adrivette</a> · <span aria-hidden="true">2026</span></p>
     </div>
   </footer>
 
@@ -841,11 +737,12 @@
   (function() {
     const translations = {
       es: {
+        'back-prefix': "Volver a",
+        'nav': "Navegación principal",
+        'language': "Seleccionar idioma",
         'skip': 'Saltar al contenido principal',
         'nav-back': 'Proyectos',
-        'nav-about': 'Sobre mí',
         'nav-work': 'Proyectos',
-        'nav-contact': 'Hablemos',
         'hero-summary': 'Plataforma de bienestar corporativo que conecta empresas con opciones de alimentación saludable y permite a los empleados pagar por nómina.',
         'chip-consulting': 'Consultoría',
         'chip-wellness': 'Bienestar corporativo',
@@ -897,15 +794,16 @@
         'learn1': '<strong>En productos B2B2C, el usuario final tiene que ganar siempre.</strong> La empresa paga, pero si el empleado no usa el beneficio, el cliente (empresa) se va. Diseñar para el empleado es diseñar para el negocio.',
         'learn2': '<strong>La complejidad técnica no tiene que ser visible.</strong> Cuanto más complejo es el backend, más simple tiene que ser la interfaz. El usuario no necesita entender el sistema; necesita conseguir su objetivo.',
         'learn3': '<strong>La restricción visible es mejor que la sorpresa en checkout.</strong> Mostrar qué puede pedir el usuario con su saldo antes de que lo seleccione reduce la fricción mucho más que permitirle seleccionar y recibir un error al pagar.',
-        'back-link': 'Volver al portfolio',
+        'back-link': 'Regresar al inicio',
         'footer-designed': 'Diseñado con ❤️ por',
       },
       en: {
+        'back-prefix': "Back to",
+        'nav': "Main navigation",
+        'language': "Select language",
         'skip': 'Skip to main content',
         'nav-back': 'Projects',
-        'nav-about': 'About',
         'nav-work': 'Work',
-        'nav-contact': "Let's talk",
         'hero-summary': 'A corporate wellness platform that connects companies with healthy food options and lets employees pay through payroll deductions.',
         'chip-consulting': 'Consulting',
         'chip-wellness': 'Corporate wellness',
@@ -957,7 +855,7 @@
         'learn1': '<strong>In B2B2C products, the end user has to win every time.</strong> The company pays, but if the employee doesn\'t use the benefit, the client (company) leaves. Designing for the employee is designing for the business.',
         'learn2': "<strong>Technical complexity doesn't have to be visible.</strong> The more complex the backend, the simpler the interface needs to be. Users don't need to understand the system; they need to achieve their goal.",
         'learn3': '<strong>Visible restrictions beat checkout surprises.</strong> Showing users what they can order with their balance before they select it reduces friction far more than letting them choose and then hitting an error at payment.',
-        'back-link': 'Back to portfolio',
+        'back-link': 'Back to home',
         'footer-designed': 'Designed with ❤️ by',
       }
     };
@@ -967,6 +865,10 @@
     window.setLang = function(lang) {
       currentLang = lang;
       const t = translations[lang];
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.dataset.i18nAriaLabel;
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] !== undefined) el.textContent = t[key];

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rediseñé la navegación del POS de Mozzo para que el personal pudiera empezar un pedido desde Inicio." />
+  <title>Arquitectura del POS y Nueva orden | Adrivette</title>
+  <link rel="icon" href="assets/Page.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-summary.css" />
+  <script src="case-summary.js" defer></script>
+  <link rel="stylesheet" href="project-header.css" />
+  <link rel="stylesheet" href="project-footer.css" />
+  <style>
+    .mozzo-comparison figcaption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+    .flow-versions,
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .flow-version,
+    .case-detail {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 24px);
+    }
+    .flow-version.proposed {
+      border-color: rgba(244, 114, 182, 0.28);
+    }
+    .flow-label {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .flow-version.proposed .flow-label { color: var(--color-accent); }
+    .detail-title,
+    .flow-title {
+      font-size: clamp(16px, 2.1vw, 19px);
+      line-height: 1.35;
+      margin-bottom: var(--space-xs);
+    }
+    .flow-note {
+      color: var(--color-text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .screen-sketch {
+      margin-bottom: var(--space-sm);
+      aspect-ratio: 12 / 7;
+      min-height: 120px;
+      display: grid;
+      grid-template-rows: 8px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      background: #101010;
+    }
+    .sketch-bar {
+      width: 34%;
+      background: rgba(245, 245, 245, 0.18);
+      border-radius: 20px;
+    }
+    .sketch-menu,
+    .sketch-catalog {
+      display: grid;
+      gap: 6px;
+    }
+    .sketch-menu {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .sketch-menu span {
+      grid-column: span 2;
+      background: #242424;
+      border-radius: 4px;
+    }
+    .sketch-menu span:nth-child(n+4) { grid-column: span 3; }
+    .sketch-menu span:first-child {
+      background: rgba(244, 114, 182, 0.18);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+    .sketch-order {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .sketch-catalog {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sketch-catalog span {
+      border: 1px solid rgba(244, 114, 182, 0.24);
+      background: rgba(244, 114, 182, 0.11);
+      border-radius: 4px;
+    }
+    .sketch-ticket {
+      background: #242424;
+      border-radius: 4px;
+    }
+    .case-detail .body-text { font-size: 15px; line-height: 1.7; }
+    .evidence-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .evidence-table th,
+    .evidence-table td {
+      padding: var(--space-sm);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .evidence-table thead th {
+      color: var(--color-accent);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding-top: var(--space-xs);
+      padding-bottom: var(--space-xs);
+    }
+    .evidence-table tbody th { font-weight: 700; }
+    .evidence-table td,
+    .evidence-source { color: var(--color-text-muted); }
+    .evidence-source {
+      margin-top: var(--space-xs);
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      .evidence-table th, .evidence-table td { padding-inline: var(--space-xs); }
+    }
+    .process-grid .case-detail {
+      position: relative;
+      overflow: hidden;
+    }
+    .process-grid .case-detail::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+      opacity: 0.4;
+    }
+    .card-index {
+      color: var(--color-accent-2);
+      opacity: 0.2;
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+    }
+    @media (max-width: 600px) {
+      .flow-versions, .process-grid { grid-template-columns: 1fr; }
+    }
+    .validation-list {
+      list-style: none;
+      margin: 0 0 var(--space-md);
+      border-block: 1px solid var(--color-border);
+    }
+    .validation-list li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) 0;
+    }
+    .validation-list li + li { border-top: 1px solid var(--color-border); }
+    .validation-marker {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.24);
+    }
+    .validation-marker::before {
+      content: '→';
+      color: var(--color-accent);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .validation-observe { font-size: 14px; }
+    .mozzo-artifact { margin: var(--space-lg) 0 0; }
+    .annotated-capture {
+      position: relative;
+      container-type: inline-size;
+    }
+    .annotated-capture img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+    }
+    .capture-marker,
+    .capture-key {
+      display: grid;
+      place-items: center;
+      width: clamp(17px, 3.5vw, 25px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #a52260;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .capture-marker {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      --marker-size: clamp(12px, 3.5cqi, 25px);
+      width: var(--marker-size);
+      font-size: clamp(8px, 1.8cqi, 12px);
+      pointer-events: none;
+    }
+    .capture-pointer {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      width: 8px;
+      height: var(--reach);
+      transform: translateX(-50%) rotate(var(--direction, 0deg));
+      transform-origin: center bottom;
+    }
+    .capture-pointer::before,
+    .capture-pointer::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+    }
+    .capture-pointer::before {
+      top: 3px;
+      bottom: calc(var(--marker-size) / 2 - 1.5px);
+      border-inline-start: 2px solid #a52260;
+      transform: translateX(-50%);
+    }
+    .capture-pointer::after {
+      top: 1px;
+      width: 7px;
+      height: 7px;
+      border-top: 2px solid #a52260;
+      border-left: 2px solid #a52260;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .capture-tables { --x: 89%; --y: 29.3%; --reach: 5.1cqi; }
+    .capture-catalog { --x: 23.7%; --y: 41.5%; --reach: 4.8cqi; --direction: 180deg; }
+    .capture-orders { --x: 8.8%; --y: 29%; --reach: 3.7cqi; --direction: -35deg; }
+    .capture-notes {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .capture-notes li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .capture-notes .body-text {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+      .capture-notes { grid-template-columns: 1fr; }
+    }
+    .current-sitemap { margin-top: var(--space-lg); }
+    .sitemap-viewport {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg-card);
+    }
+    .sitemap-canvas { min-width: 1050px; padding: var(--space-md); }
+    .sitemap-canvas > p {
+      width: max-content;
+      margin: 0 auto 24px;
+      padding: 6px 16px;
+      color: var(--color-text);
+      background: var(--color-bg-tag);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      position: relative;
+    }
+    .sitemap-canvas > p::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      height: 24px;
+      border-left: 1px solid var(--color-text-muted);
+    }
+    .sitemap-branches {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: var(--space-xs);
+      list-style: none;
+    }
+    .sitemap-branches > li {
+      position: relative;
+      padding-top: 14px;
+    }
+    .sitemap-branches > li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(var(--space-xs) / -2);
+      right: calc(var(--space-xs) / -2);
+      border-top: 1px solid var(--color-text-muted);
+    }
+    .sitemap-branches > li:first-child::before { left: 50%; }
+    .sitemap-branches > li:last-child::before { right: 50%; }
+    .sitemap-branches > li::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 14px;
+      border-left: 1px solid var(--color-text-muted);
+    }
+    .sitemap-branches h3 {
+      font-size: 13px;
+      line-height: 1.35;
+      min-height: 44px;
+      padding: 5px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: #33254b;
+      color: #f5f5f5;
+      border-radius: 5px;
+    }
+    .sitemap-branches > li:nth-child(-n+2) h3 { background: #4b233b; }
+    .sitemap-branches > li:last-child h3 { background: #1a4245; }
+    .sitemap-branches ul {
+      list-style: none;
+      margin: 6px 0 0 7px;
+      padding-left: 7px;
+      border-left: 1px solid var(--color-border);
+    }
+    .sitemap-branches ul li {
+      font-size: 12px;
+      line-height: 1.35;
+      margin-top: 4px;
+      padding: 5px;
+      border-radius: 4px;
+      color: #dedede;
+      background: var(--color-bg-tag);
+      overflow-wrap: anywhere;
+    }
+    .current-sitemap figcaption {
+      max-width: 68ch;
+      margin: var(--space-xs) auto 0;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+  <link rel="stylesheet" href="portfolio-nav.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Saltar al contenido principal</a>
+  <nav class="project-site-header" aria-label="Navegación principal" data-copy-label="nav">
+    <div class="nav-left">
+      <a href="index.html#casos" class="nav-back">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-back-prefix" data-copy="back-prefix">Volver a</span>
+        <span data-copy="work">Proyectos</span>
+      </a>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <span class="nav-logo">Adrivette</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Seleccionar idioma" data-copy-label="language">
+      <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">🇲🇽 ES</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇺🇸 EN</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="case-hero">
+      <div class="content-col">
+        <div class="case-hero-meta">
+          <div class="case-company">Mozzo <span class="case-year">· 2026</span></div>
+        </div>
+        <h1 data-copy="title">Arquitectura del POS y Nueva orden</h1>
+        <p class="case-summary" data-copy="summary">Rediseñé la navegación del POS de Mozzo para que el personal pudiera empezar un pedido desde Inicio.</p>
+        <div class="meta-chips" role="list">
+          <span class="meta-chip" role="listitem" data-copy="analytics">Analítica de producto</span>
+          <span class="meta-chip" role="listitem" data-copy="tag-ia">Arquitectura de información</span>
+          <span class="meta-chip" role="listitem" data-copy="prototype">Prototipado</span>
+        </div>
+        <div class="project-navigation">
+          <a class="project-nav-link" href="accenture.html" rel="prev">
+            <span class="project-nav-label" data-copy="previous-project">Proyecto anterior: Accenture</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m14 5-7 7 7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="case-section" aria-labelledby="challenge">
+      <div class="content-col">
+        <p class="section-label" aria-hidden="true">01</p>
+        <h2 id="challenge" class="section-title" data-copy="challenge">El problema</h2>
+        <p class="body-text" data-copy="challenge-body">Mozzo es un punto de venta para restaurantes en Costa Rica. En la versión en producción, Inicio da el mismo peso a funciones que el personal usa con distinta frecuencia durante el servicio. El diagnóstico y los datos de uso nos llevaron a priorizar la toma de pedidos. Propusimos que el personal pudiera empezar una orden desde la primera pantalla.</p>
+
+        <figure class="mozzo-comparison">
+          <div class="flow-versions">
+            <div class="flow-version">
+              <div class="screen-sketch" aria-hidden="true">
+                <span class="sketch-bar"></span>
+                <div class="sketch-menu"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <p class="flow-label" data-copy="before">En producción</p>
+              <h3 class="flow-title" data-copy="before-home">Inicio con módulos</h3>
+              <p class="flow-note" data-copy="before-choice">Elegir Ordenar para ver el catálogo</p>
+            </div>
+            <div class="flow-version proposed">
+              <div class="screen-sketch" aria-hidden="true">
+                <span class="sketch-bar"></span>
+                <div class="sketch-order">
+                  <div class="sketch-catalog"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="sketch-ticket"></div>
+                </div>
+              </div>
+              <p class="flow-label" data-copy="after">Nueva propuesta</p>
+              <h3 class="flow-title" data-copy="after-home">Inicio con catálogo de productos</h3>
+              <p class="flow-note" data-copy="after-note">Un paso menos para llegar al catálogo.</p>
+            </div>
+          </div>
+          <figcaption data-copy="comparison">El camino a la solución</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="process">
+      <div class="content-col">
+        <p class="section-label" aria-hidden="true">02</p>
+        <h2 id="process" class="section-title" data-copy="process">Mi proceso</h2>
+        <p class="body-text" data-copy="hypothesis">Nuestra hipótesis fue que mostrar el catálogo desde Inicio reduciría el tiempo para crear un pedido. El personal puede registrar los productos mientras el cliente ordena y asignar la mesa después, antes de enviar el pedido.</p>
+        <div class="process-grid">
+          <div class="case-detail">
+            <p class="card-index" aria-hidden="true">01</p>
+            <h3 class="detail-title" data-copy="audit">Mapear el producto existente</h3>
+            <p class="body-text" data-copy="audit-body">A medida que Mozzo incorporó funciones, la navegación dejó de reflejar las prioridades del personal durante el servicio. Mapeé las secciones y los recorridos por rol para proponer qué acciones debían quedar a mano y dónde agrupar las tareas administrativas.</p>
+          </div>
+          <div class="case-detail">
+            <p class="card-index" aria-hidden="true">02</p>
+            <h3 class="detail-title" data-copy="data">Priorizar con datos de uso</h3>
+            <p class="body-text" data-copy="data-body">Revisé los horarios de mayor actividad, el tamaño de las órdenes y cómo se registraban los distintos tipos de pedido. Con esos hallazgos definimos qué acciones debían quedar a mano desde Inicio.</p>
+          </div>
+          <div class="case-detail">
+            <p class="card-index" aria-hidden="true">03</p>
+            <h3 class="detail-title" data-copy="iteration">Rediseñar el inicio del pedido</h3>
+            <p class="body-text" data-copy="iteration-body">Primero propuse destacar Nueva orden en Inicio. Luego llevamos el catálogo a la primera pantalla para que el personal pudiera empezar a agregar productos al abrir el POS.</p>
+          </div>
+          <div class="case-detail">
+            <p class="card-index" aria-hidden="true">04</p>
+            <h3 class="detail-title" data-copy="tablet-prototype">Preparar el prototipo para tablet</h3>
+            <p class="body-text" data-copy="tablet-prototype-body">Preparé un prototipo para probar el recorrido completo, desde la consulta de mesas y la captura de productos hasta el envío del pedido a cocina.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="container current-sitemap">
+        <div class="sitemap-viewport" role="group" tabindex="0"
+             aria-label="Mapa de navegación de Mozzo POS, con desplazamiento horizontal" data-copy-label="sitemap-scroll">
+          <div class="sitemap-canvas">
+            <p data-copy="sitemap-root">Mozzo POS</p>
+            <ul class="sitemap-branches" role="list">
+              <li>
+                <h3 data-copy="sitemap-home">Inicio</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-order">Ordenar</li>
+                  <li data-copy="sitemap-invoice">Facturar</li>
+                  <li data-copy="sitemap-stock">Inventario</li>
+                  <li data-copy="sitemap-staff">Colaboradores</li>
+                  <li data-copy="sitemap-finance">Contabilidad</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-header">Encabezado</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-menu">Menú</li>
+                  <li data-copy="sitemap-wifi">Wi-Fi</li>
+                  <li data-copy="sitemap-stafflist">Lista de colaboradores</li>
+                  <li data-copy="sitemap-fullscreen">Vista de pantalla completa</li>
+                  <li data-copy="sitemap-tap">Mozzo Tap</li>
+                  <li data-copy="sitemap-restaurant">Nombre de restaurante</li>
+                  <li data-copy="sitemap-signout">Cerrar sesión</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-sales">Punto de ventas</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-order">Ordenar</li>
+                  <li data-copy="sitemap-invoice">Facturar</li>
+                  <li data-copy="sitemap-pending">Órdenes pendientes</li>
+                  <li data-copy="sitemap-invoices">Historial de facturas</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-cash">Caja</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-cash">Caja</li>
+                  <li data-copy="sitemap-cashmove">Movimiento de efectivo</li>
+                  <li data-copy="sitemap-cashhistory">Historial de caja</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-stock">Inventario</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-stock">Inventario</li>
+                  <li data-copy="sitemap-warehouses">Almacenes</li>
+                  <li data-copy="sitemap-products">Productos</li>
+                  <li data-copy="sitemap-recipes">Recetas</li>
+                  <li data-copy="sitemap-waste">Merma</li>
+                  <li data-copy="sitemap-purchases">Compras</li>
+                  <li data-copy="sitemap-saleslist">Ventas</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-staff">Colaboradores</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-stafflist">Lista de colaboradores</li>
+                  <li data-copy="sitemap-attendance">Asistencia</li>
+                  <li data-copy="sitemap-people">Personas</li>
+                  <li data-copy="sitemap-roles">Roles</li>
+                  <li data-copy="sitemap-statuses">Estados</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-finance">Contabilidad</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-suppliers">Proveedores</li>
+                  <li data-copy="sitemap-purchasesall">Compras generales</li>
+                  <li data-copy="sitemap-salesall">Ventas generales</li>
+                  <li data-copy="sitemap-transactions">Transacciones</li>
+                  <li data-copy="sitemap-bills">Facturas</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-settings">Configuración</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-register">Caja registradora</li>
+                  <li data-copy="sitemap-printing1">Servicio de impresión v1</li>
+                  <li data-copy="sitemap-printing2">Servicio de impresión v2</li>
+                  <li data-copy="sitemap-printlayout">Diseño de órdenes y facturación</li>
+                </ul>
+              </li>
+              <li>
+                <h3 data-copy="sitemap-store">Mozzo Store</h3>
+                <ul role="list">
+                  <li data-copy="sitemap-external">Sitio externo</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <figcaption data-copy="sitemap-note">Mapeamos el sitio y vimos que, para agregar productos, primero había que abrir &quot;Ordenar&quot;. Quitamos ese paso en la propuesta.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="decisions">
+      <div class="content-col">
+        <p class="section-label" aria-hidden="true">03</p>
+        <h2 id="decisions" class="section-title" data-copy="decisions">Decisiones clave</h2>
+        <table class="evidence-table" aria-label="Hallazgos que guiaron el diseño" data-copy-label="evidence-caption">
+          <thead>
+            <tr>
+              <th scope="col" data-copy="evidence-metric">Hallazgo de uso</th>
+              <th scope="col" data-copy="evidence-implication">Decisión de diseño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-copy="size-metric">El 77 % de las órdenes tiene tres productos o menos.</th>
+              <td data-copy="size-implication">Los productos simples se agregan con un toque. Si un producto o combo requiere opciones, se configuran antes de agregarlo al pedido.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-copy="peak-metric">En su hora de mayor demanda, un restaurante típico registra 21 órdenes.</th>
+              <td data-copy="peak-implication">Pusimos el catálogo en Inicio para que el personal pueda empezar a tomar un pedido directamente durante las horas pico. Los demás módulos siguen en el menú lateral.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-copy="channel-metric">El 41 % de las órdenes se registra en mesas virtuales, como &quot;Venta rápida&quot;, &quot;Para llevar&quot; o &quot;Caja&quot;.</th>
+              <td data-copy="channel-implication">Dimos a &quot;Para llevar&quot; su propia opción. Para pedidos en el local, el personal puede agregar los productos primero y asignar la mesa antes de enviar la orden.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="evidence-source" data-copy="evidence-source">Datos de referencia que orientaron las decisiones de diseño.</p>
+        <figure class="mozzo-artifact">
+          <div class="annotated-capture">
+            <a href="assets/mozzo-inicio-prototipo.jpg" aria-label="Ver la captura en tamaño completo" data-copy-label="capture-full">
+              <img src="assets/mozzo-inicio-prototipo.jpg" width="1200" height="750" loading="lazy"
+                   alt="Pantalla de Inicio de Mozzo con el catálogo de productos al centro, la disponibilidad de mesas arriba a la derecha y el acceso a Órdenes en el menú lateral." data-copy-label="capture-alt" />
+            </a>
+            <span class="capture-marker capture-tables" aria-hidden="true">1<span class="capture-pointer"></span></span>
+            <span class="capture-marker capture-catalog" aria-hidden="true">2<span class="capture-pointer"></span></span>
+            <span class="capture-marker capture-orders" aria-hidden="true">3<span class="capture-pointer"></span></span>
+          </div>
+          <ol class="capture-notes" role="list">
+            <li>
+              <span class="capture-key" aria-hidden="true">1</span>
+              <p class="body-text"><strong data-copy="capture-tables">Disponibilidad de mesas</strong><br />
+                <span data-copy="capture-tables-desc">Consulta el plano desde Inicio antes de iniciar un pedido.</span></p>
+            </li>
+            <li>
+              <span class="capture-key" aria-hidden="true">2</span>
+              <p class="body-text"><strong data-copy="capture-catalog">Catálogo desde Inicio</strong><br />
+                <span data-copy="capture-catalog-desc">El catálogo muestra los productos más pedidos primero.</span></p>
+            </li>
+            <li>
+              <span class="capture-key" aria-hidden="true">3</span>
+              <p class="body-text"><strong data-copy="capture-orders">Órdenes en el menú lateral</strong><br />
+                <span data-copy="capture-orders-desc">El personal vuelve a este módulo para retomar o consultar pedidos.</span></p>
+            </li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="next-steps">
+      <div class="content-col">
+        <p class="section-label" aria-hidden="true">04</p>
+        <h2 id="next-steps" class="section-title" data-copy="next-steps">Próximos pasos</h2>
+        <h3 class="detail-title" data-copy="user-validation">Validación con usuarios</h3>
+        <p class="body-text" data-copy="validation-plan">Haremos sesiones con personal de restaurantes. Les pediremos que atiendan un pedido en la tablet, desde consultar una mesa disponible hasta enviarlo a cocina.</p>
+        <ul class="validation-list" role="list">
+          <li>
+            <span class="validation-marker" aria-hidden="true"></span>
+            <p class="body-text"><strong data-copy="test-tables">Consultar una mesa.</strong>
+              <span data-copy="test-tables-body">Comprobaremos si el personal distingue entre consultar la disponibilidad y asignar una mesa al pedido.</span></p>
+          </li>
+          <li>
+            <span class="validation-marker" aria-hidden="true"></span>
+            <p class="body-text"><strong data-copy="test-order">Armar un pedido.</strong>
+              <span data-copy="test-order-body">Observaremos si el personal encuentra los productos y configura un combo sin ayuda.</span></p>
+          </li>
+          <li>
+            <span class="validation-marker" aria-hidden="true"></span>
+            <p class="body-text"><strong data-copy="test-kitchen">Enviar el pedido a cocina.</strong>
+              <span data-copy="test-kitchen-body">Comprobaremos si el personal reconoce la confirmación del envío y sabe dónde volver a consultar la orden.</span></p>
+          </li>
+        </ul>
+        <p class="body-text validation-observe" data-copy="validation-observe">Compararemos cuánto tarda el personal en crear y enviar el mismo pedido en la versión actual y en la nueva propuesta. Registraremos dónde se detiene o necesita ayuda. Con esos hallazgos priorizaremos los ajustes para la versión final.</p>
+      </div>
+    </section>
+
+    <div class="container project-footer" id="navegacion-proyectos">
+      <nav class="project-footer-nav" aria-label="Navegación entre proyectos" data-copy-label="project-footer-label">
+        <a class="project-footer-link" href="accenture.html" rel="prev">
+          <span class="project-footer-direction">
+            <span aria-hidden="true">←</span>
+            <span data-copy="project-footer-prev">Proyecto anterior</span>
+          </span>
+          <span class="project-footer-title" data-copy="project-footer-prev-title">Apertura de cuentas de nómina</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+  <footer>
+    <span data-copy="footer">Diseñado con ❤️ por</span> <a href="index.html">Adrivette</a> · 2026
+  </footer>
+  <script id="case-translations" type="application/json">
+{
+  "es": {
+    "skip": "Saltar al contenido principal",
+    "work": "Proyectos",
+    "nav": "Navegación principal",
+    "language": "Seleccionar idioma",
+    "footer": "Diseñado con ❤️ por",
+    "previous-project": "Proyecto anterior: Accenture",
+    "project-footer-label": "Navegación entre proyectos",
+    "project-footer-prev": "Proyecto anterior",
+    "project-footer-prev-title": "Apertura de cuentas de nómina",
+    "title": "Arquitectura del POS y Nueva orden",
+    "summary": "Rediseñé la navegación del POS de Mozzo para que el personal pudiera empezar un pedido desde Inicio.",
+    "tag-ia": "Arquitectura de información",
+    "analytics": "Analítica de producto",
+    "prototype": "Prototipado",
+    "challenge": "El problema",
+    "challenge-body": "Mozzo es un punto de venta para restaurantes en Costa Rica. En la versión en producción, Inicio da el mismo peso a funciones que el personal usa con distinta frecuencia durante el servicio. El diagnóstico y los datos de uso nos llevaron a priorizar la toma de pedidos. Propusimos que el personal pudiera empezar una orden desde la primera pantalla.",
+    "process": "Mi proceso",
+    "audit": "Mapear el producto existente",
+    "audit-body": "A medida que Mozzo incorporó funciones, la navegación dejó de reflejar las prioridades del personal durante el servicio. Mapeé las secciones y los recorridos por rol para proponer qué acciones debían quedar a mano y dónde agrupar las tareas administrativas.",
+    "data": "Priorizar con datos de uso",
+    "data-body": "Revisé los horarios de mayor actividad, el tamaño de las órdenes y cómo se registraban los distintos tipos de pedido. Con esos hallazgos definimos qué acciones debían quedar a mano desde Inicio.",
+    "iteration": "Rediseñar el inicio del pedido",
+    "iteration-body": "Primero propuse destacar Nueva orden en Inicio. Luego llevamos el catálogo a la primera pantalla para que el personal pudiera empezar a agregar productos al abrir el POS.",
+    "decisions": "Decisiones clave",
+    "comparison": "El camino a la solución",
+    "before": "En producción",
+    "after": "Nueva propuesta",
+    "before-home": "Inicio con módulos",
+    "before-choice": "Elegir Ordenar para ver el catálogo",
+    "after-home": "Inicio con catálogo de productos",
+    "evidence-caption": "Hallazgos que guiaron el diseño",
+    "evidence-metric": "Hallazgo de uso",
+    "evidence-implication": "Decisión de diseño",
+    "peak-metric": "En su hora de mayor demanda, un restaurante típico registra 21 órdenes.",
+    "peak-implication": "Pusimos el catálogo en Inicio para que el personal pueda empezar a tomar un pedido directamente durante las horas pico. Los demás módulos siguen en el menú lateral.",
+    "size-metric": "El 77 % de las órdenes tiene tres productos o menos.",
+    "size-implication": "Los productos simples se agregan con un toque. Si un producto o combo requiere opciones, se configuran antes de agregarlo al pedido.",
+    "channel-metric": "El 41 % de las órdenes se registra en mesas virtuales, como \"Venta rápida\", \"Para llevar\" o \"Caja\".",
+    "channel-implication": "Dimos a \"Para llevar\" su propia opción. Para pedidos en el local, el personal puede agregar los productos primero y asignar la mesa antes de enviar la orden.",
+    "evidence-source": "Datos de referencia que orientaron las decisiones de diseño.",
+    "next-steps": "Próximos pasos",
+    "user-validation": "Validación con usuarios",
+    "validation-plan": "Haremos sesiones con personal de restaurantes. Les pediremos que atiendan un pedido en la tablet, desde consultar una mesa disponible hasta enviarlo a cocina.",
+    "validation-observe": "Compararemos cuánto tarda el personal en crear y enviar el mismo pedido en la versión actual y en la nueva propuesta. Registraremos dónde se detiene o necesita ayuda. Con esos hallazgos priorizaremos los ajustes para la versión final.",
+    "after-note": "Un paso menos para llegar al catálogo.",
+    "test-tables": "Consultar una mesa.",
+    "test-tables-body": "Comprobaremos si el personal distingue entre consultar la disponibilidad y asignar una mesa al pedido.",
+    "test-order": "Armar un pedido.",
+    "test-order-body": "Observaremos si el personal encuentra los productos y configura un combo sin ayuda.",
+    "test-kitchen": "Enviar el pedido a cocina.",
+    "test-kitchen-body": "Comprobaremos si el personal reconoce la confirmación del envío y sabe dónde volver a consultar la orden.",
+    "capture-alt": "Pantalla de Inicio de Mozzo con el catálogo de productos al centro, la disponibilidad de mesas arriba a la derecha y el acceso a Órdenes en el menú lateral.",
+    "capture-full": "Ver la captura en tamaño completo",
+    "capture-tables": "Disponibilidad de mesas",
+    "capture-tables-desc": "Consulta el plano desde Inicio antes de iniciar un pedido.",
+    "capture-catalog": "Catálogo desde Inicio",
+    "capture-catalog-desc": "El catálogo muestra los productos más pedidos primero.",
+    "capture-orders": "Órdenes en el menú lateral",
+    "capture-orders-desc": "El personal vuelve a este módulo para retomar o consultar pedidos.",
+    "hypothesis": "Nuestra hipótesis fue que mostrar el catálogo desde Inicio reduciría el tiempo para crear un pedido. El personal puede registrar los productos mientras el cliente ordena y asignar la mesa después, antes de enviar el pedido.",
+    "tablet-prototype": "Preparar el prototipo para tablet",
+    "tablet-prototype-body": "Preparé un prototipo para probar el recorrido completo, desde la consulta de mesas y la captura de productos hasta el envío del pedido a cocina.",
+    "sitemap-root": "Mozzo POS",
+    "sitemap-home": "Inicio",
+    "sitemap-header": "Encabezado",
+    "sitemap-sales": "Punto de ventas",
+    "sitemap-cash": "Caja",
+    "sitemap-stock": "Inventario",
+    "sitemap-staff": "Colaboradores",
+    "sitemap-finance": "Contabilidad",
+    "sitemap-settings": "Configuración",
+    "sitemap-store": "Mozzo Store",
+    "sitemap-external": "Sitio externo",
+    "sitemap-order": "Ordenar",
+    "sitemap-invoice": "Facturar",
+    "sitemap-menu": "Menú",
+    "sitemap-wifi": "Wi-Fi",
+    "sitemap-stafflist": "Lista de colaboradores",
+    "sitemap-fullscreen": "Vista de pantalla completa",
+    "sitemap-tap": "Mozzo Tap",
+    "sitemap-restaurant": "Nombre de restaurante",
+    "sitemap-signout": "Cerrar sesión",
+    "sitemap-pending": "Órdenes pendientes",
+    "sitemap-invoices": "Historial de facturas",
+    "sitemap-cashmove": "Movimiento de efectivo",
+    "sitemap-cashhistory": "Historial de caja",
+    "sitemap-warehouses": "Almacenes",
+    "sitemap-products": "Productos",
+    "sitemap-recipes": "Recetas",
+    "sitemap-waste": "Merma",
+    "sitemap-purchases": "Compras",
+    "sitemap-saleslist": "Ventas",
+    "sitemap-attendance": "Asistencia",
+    "sitemap-people": "Personas",
+    "sitemap-roles": "Roles",
+    "sitemap-statuses": "Estados",
+    "sitemap-suppliers": "Proveedores",
+    "sitemap-purchasesall": "Compras generales",
+    "sitemap-salesall": "Ventas generales",
+    "sitemap-transactions": "Transacciones",
+    "sitemap-bills": "Facturas",
+    "sitemap-register": "Caja registradora",
+    "sitemap-printing1": "Servicio de impresión v1",
+    "sitemap-printing2": "Servicio de impresión v2",
+    "sitemap-printlayout": "Diseño de órdenes y facturación",
+    "sitemap-scroll": "Mapa de navegación de Mozzo POS, con desplazamiento horizontal",
+    "sitemap-note": "Mapeamos el sitio y vimos que, para agregar productos, primero había que abrir \"Ordenar\". Quitamos ese paso en la propuesta.",
+    "back-prefix": "Volver a"
+  },
+  "en": {
+    "skip": "Skip to main content",
+    "work": "Work",
+    "nav": "Main navigation",
+    "language": "Select language",
+    "footer": "Designed with ❤️ by",
+    "previous-project": "Previous project: Accenture",
+    "project-footer-label": "Project navigation",
+    "project-footer-prev": "Previous project",
+    "project-footer-prev-title": "Payroll account opening",
+    "title": "POS architecture and New order",
+    "summary": "I redesigned Mozzo’s POS navigation so restaurant staff could start an order from Home.",
+    "tag-ia": "Information architecture",
+    "analytics": "Product analytics",
+    "prototype": "Prototyping",
+    "challenge": "The problem",
+    "challenge-body": "Mozzo is a point-of-sale system for restaurants in Costa Rica. In the live version, Home gives equal prominence to features staff use at different frequencies during service. The audit and usage data led us to prioritize taking orders. We proposed letting staff start an order from the first screen.",
+    "process": "My process",
+    "audit": "Map the existing product",
+    "audit-body": "As Mozzo added features, its navigation stopped reflecting what restaurant staff needed most during service. I mapped its sections and workflows by role to propose which actions should stay within easy reach and where to group administrative tasks.",
+    "data": "Use product data to set priorities",
+    "data-body": "I reviewed the busiest times, order sizes, and how staff recorded different types of orders. We used those findings to decide which actions should be readily available from Home.",
+    "iteration": "Redesign how an order starts",
+    "iteration-body": "I first proposed making New order prominent on Home. Then we brought the catalog onto the first screen so staff could start adding items as soon as they opened the POS.",
+    "decisions": "Key decisions",
+    "comparison": "The path to the solution",
+    "before": "In production",
+    "after": "New proposal",
+    "before-home": "Home with modules",
+    "before-choice": "Choose Orders to see the catalog",
+    "after-home": "Home with product catalog",
+    "evidence-caption": "Findings that informed the design",
+    "evidence-metric": "Usage finding",
+    "evidence-implication": "Design decision",
+    "peak-metric": "A typical restaurant handles 21 orders in its busiest hour.",
+    "peak-implication": "We put the catalog on Home so staff can start taking orders directly during peak hours. Other modules remain in the sidebar.",
+    "size-metric": "77% of orders contain three items or fewer.",
+    "size-implication": "Staff add simple items with one tap. If an item or combo requires options, staff choose them before adding it to the order.",
+    "channel-metric": "41% of orders are recorded under virtual tables such as \"Quick Sale,\" \"Takeout,\" or \"Register.\"",
+    "channel-implication": "We gave Takeout its own option. For dine-in orders, staff can add items first and assign the table before sending the order.",
+    "evidence-source": "Reference data that informed the design decisions.",
+    "next-steps": "Next steps",
+    "user-validation": "User validation",
+    "validation-plan": "We’ll run sessions with restaurant staff. We’ll ask them to take an order on a tablet, from checking table availability to sending it to the kitchen.",
+    "validation-observe": "We’ll compare how long it takes staff to create and send the same order in the current version and the proposed design. We’ll record where they pause or need help and use those findings to prioritize changes for the final version.",
+    "after-note": "One fewer step to reach the catalog.",
+    "test-tables": "Find an available table.",
+    "test-tables-body": "We’ll check whether staff can tell the difference between checking availability and assigning a table to the order.",
+    "test-order": "Build an order.",
+    "test-order-body": "We’ll observe whether staff can find products and customize a combo without help.",
+    "test-kitchen": "Send the order to the kitchen.",
+    "test-kitchen-body": "We’ll check whether staff recognize that the order was sent and know where to find it afterward.",
+    "capture-alt": "Mozzo Home showing the product catalog, table availability in the upper right, and Orders in the sidebar.",
+    "capture-full": "View the full-size screenshot",
+    "capture-tables": "Table availability",
+    "capture-tables-desc": "Check the floor plan from Home before starting an order.",
+    "capture-catalog": "Catalog on Home",
+    "capture-catalog-desc": "The catalog shows the most ordered items first.",
+    "capture-orders": "Orders in the sidebar",
+    "capture-orders-desc": "Staff return here to resume or look up orders.",
+    "hypothesis": "Our hypothesis was that showing the catalog on Home would reduce the time it takes to create an order. Staff can add items while the customer is ordering and assign the table before sending the order.",
+    "tablet-prototype": "Prepare the tablet prototype",
+    "tablet-prototype-body": "I prepared a prototype to test the full flow, from checking tables and adding items to sending the order to the kitchen.",
+    "sitemap-root": "Mozzo POS",
+    "sitemap-home": "Home",
+    "sitemap-header": "Header",
+    "sitemap-sales": "Point of sale",
+    "sitemap-cash": "Register",
+    "sitemap-stock": "Inventory",
+    "sitemap-staff": "Staff",
+    "sitemap-finance": "Accounting",
+    "sitemap-settings": "Settings",
+    "sitemap-store": "Mozzo Store",
+    "sitemap-external": "External site",
+    "sitemap-order": "Orders",
+    "sitemap-invoice": "Invoicing",
+    "sitemap-menu": "Menu",
+    "sitemap-wifi": "Wi-Fi",
+    "sitemap-stafflist": "Staff list",
+    "sitemap-fullscreen": "Full-screen view",
+    "sitemap-tap": "Mozzo Tap",
+    "sitemap-restaurant": "Restaurant name",
+    "sitemap-signout": "Sign out",
+    "sitemap-pending": "Pending orders",
+    "sitemap-invoices": "Invoice history",
+    "sitemap-cashmove": "Cash movement",
+    "sitemap-cashhistory": "Register history",
+    "sitemap-warehouses": "Warehouses",
+    "sitemap-products": "Products",
+    "sitemap-recipes": "Recipes",
+    "sitemap-waste": "Waste",
+    "sitemap-purchases": "Purchases",
+    "sitemap-saleslist": "Sales",
+    "sitemap-attendance": "Attendance",
+    "sitemap-people": "People",
+    "sitemap-roles": "Roles",
+    "sitemap-statuses": "Statuses",
+    "sitemap-suppliers": "Suppliers",
+    "sitemap-purchasesall": "General purchases",
+    "sitemap-salesall": "General sales",
+    "sitemap-transactions": "Transactions",
+    "sitemap-bills": "Invoices",
+    "sitemap-register": "Cash register",
+    "sitemap-printing1": "Printing service v1",
+    "sitemap-printing2": "Printing service v2",
+    "sitemap-printlayout": "Order and invoice layouts",
+    "sitemap-scroll": "Mozzo POS navigation map, scroll horizontally",
+    "sitemap-note": "We mapped the site and found that staff had to open \"Orders\" before adding items. We removed that step in the proposed design.",
+    "back-prefix": "Back to"
+  }
+}
+  </script>
+</body>
+</html>
